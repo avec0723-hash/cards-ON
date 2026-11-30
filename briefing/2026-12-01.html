@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관제탑 브리핑 · 2026-12-01 (화)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#16406B;        /* 새벽 청람 — 주색 */
+    --navy-soft:#2A5E93;
+    --navy-deep:#0E2E4E;
+    --coral:#E8734A;       /* 산호 — 포인트 */
+    --coral-soft:#F4B8A0;
+    --wash:#EEF3F8;        /* 바탕 */
+    --paper:#FFFFFF;       /* 종이 */
+    --ink:#1B2530;         /* 본문 글자 */
+    --muted:#5B6672;       /* 흐린 글자 */
+    --line:#DCE4EC;
+    --tint:#F4F8FC;        /* 옅은 청람 면 */
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI",
+           "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -8%, #FFFFFF 0%, var(--wash) 58%) fixed,
+      var(--wash);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    letter-spacing:-.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 20px 96px;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 28px 70px -34px rgba(22,64,107,.40), 0 2px 0 var(--coral-soft);
+    overflow:hidden;
+  }
+
+  /* ── Header band ── */
+  .band{
+    background:linear-gradient(155deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F2F7FC;
+    padding:52px 56px 44px;
+    position:relative;
+  }
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--coral-soft),var(--coral),transparent);}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:.40em;text-transform:uppercase;
+    color:var(--coral-soft);margin:0 0 14px;}
+  .band h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;line-height:1.3;}
+  .band .date{margin:8px 0 24px;font-size:15px;font-weight:500;color:#AFCBE4;letter-spacing:0;}
+  .opening{margin:0;font-size:17px;font-weight:400;color:#E3EEF8;line-height:2.0;
+    border-left:3px solid var(--coral);padding-left:20px;}
+  .opening b{color:#FFFFFF;font-weight:700;}
+
+  /* ── Body ── */
+  .body{padding:20px 56px 52px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .h{display:flex;align-items:baseline;gap:13px;margin:0 0 26px;flex-wrap:wrap;}
+  .h .em{font-size:23px;line-height:1;}
+  .h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .h .sub{font-size:13.5px;font-weight:500;color:var(--muted);}
+
+  /* News */
+  .news{margin:0 0 28px;}
+  .news:last-child{margin-bottom:0;}
+  .news .title{display:block;font-weight:700;color:var(--ink);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;margin:0 0 4px;}
+  .src{display:inline-block;font-size:12.5px;font-weight:600;
+    color:var(--navy-soft);text-decoration:none;
+    background:var(--tint);border:1px solid var(--line);border-radius:999px;
+    padding:2px 11px;margin:4px 6px 0 0;white-space:nowrap;letter-spacing:0;}
+  .src:hover{color:#FFFFFF;background:var(--coral);border-color:var(--coral);}
+  .news p{margin:10px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .news b{font-weight:700;color:var(--navy);}
+
+  /* Reading picks */
+  .pick{margin:0 0 20px;padding:22px 26px;background:var(--tint);
+    border:1px solid var(--line);border-radius:14px;
+    border-left:4px solid var(--navy-soft);}
+  .pick .field{display:block;font-size:12px;font-weight:700;letter-spacing:.10em;
+    color:var(--coral);margin:0 0 7px;}
+  .pick .title{display:block;font-weight:700;color:var(--navy);font-size:17.5px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .pick p{margin:11px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .pick b{font-weight:700;color:var(--navy-deep);}
+  .pick .src{background:var(--paper);}
+
+  /* Lighthouse quote */
+  blockquote.quote{margin:28px 0 20px;padding:24px 28px;
+    background:linear-gradient(0deg,#E7F0F8,var(--tint));
+    border-left:4px solid var(--coral);border-radius:0 14px 14px 0;
+    font-size:19.5px;color:var(--navy);font-weight:700;line-height:1.8;
+    letter-spacing:-.015em;}
+  blockquote.quote .by{display:block;margin-top:10px;font-size:13.5px;
+    font-weight:500;color:var(--muted);letter-spacing:0;}
+  .seed{font-size:16.5px;margin:0 0 20px;line-height:1.95;}
+  .seed b{color:var(--navy);font-weight:700;}
+  .pause{background:var(--navy);color:#EAF3FA;border-radius:14px;padding:24px 28px;
+    font-size:16.5px;line-height:2.0;}
+  .pause b{color:#FFD9C8;font-weight:700;}
+
+  /* Quote letter (우편기) */
+  .letter{border:1px solid var(--coral-soft);background:#FFFBF9;border-radius:16px;
+    padding:34px 38px;}
+  .letter .pt{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 20px;
+    text-align:center;letter-spacing:.02em;}
+  .verse{margin:0;text-align:center;font-size:21px;line-height:1.95;color:var(--navy-deep);
+    font-weight:600;letter-spacing:-.02em;white-space:pre-line;}
+  .cite{text-align:center;margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.8;}
+  .cite .orig{display:block;margin-top:6px;font-size:12px;font-style:italic;color:#7C8794;}
+  .memo{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:16px;color:#3A4552;line-height:1.95;}
+  .memo b{color:var(--navy);font-weight:700;}
+
+  /* Claude lesson */
+  .lesson{background:var(--tint);border:1px solid var(--line);
+    border-radius:14px;padding:26px 30px;}
+  .lesson .lt{margin:0 0 14px;font-weight:800;color:var(--navy);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .lesson p{margin:0 0 12px;font-size:16.5px;color:var(--ink);line-height:1.95;}
+  .lesson b{font-weight:700;color:var(--navy-deep);}
+  .lesson ol{margin:0 0 12px;padding-left:22px;font-size:16.5px;line-height:1.95;}
+  .lesson li{margin:0 0 10px;}
+  .lesson .do{margin:18px 0 0;padding:18px 22px;background:var(--paper);
+    border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+    font-size:16px;color:var(--navy-soft);}
+  .lesson .do pre{margin:0 0 10px;white-space:pre-wrap;font-size:15px;line-height:1.8;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);
+    background:#E3EBF3;padding:14px 16px;border-radius:8px;}
+  code{background:#E3EBF3;padding:2px 8px;border-radius:6px;font-size:14.5px;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);}
+
+  /* Fog */
+  .fog{font-size:15.5px;color:var(--muted);line-height:1.9;}
+  .fog li{margin:0 0 12px;}
+  .fog ul{margin:0;padding-left:22px;}
+  .fog b{color:#3A4552;font-weight:600;}
+
+  /* Closing */
+  .closing{text-align:center;padding:44px 56px 12px;color:var(--navy);
+    font-size:18px;line-height:1.95;letter-spacing:-.015em;}
+  .closing b{font-weight:700;}
+  .closing .fox{font-size:23px;}
+  .foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);
+    letter-spacing:.18em;padding:10px 0 14px;}
+
+  @media (max-width:640px){
+    body{padding:24px 12px 60px;font-size:16px;}
+    .band{padding:36px 24px 30px;}
+    .band h1{font-size:29px;}
+    .body{padding:12px 24px 36px;}
+    .letter{padding:26px 22px;}
+    .verse{font-size:18.5px;}
+    .closing{padding:34px 24px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="band">
+<p class="kicker">Control Tower Briefing</p>
+<h1>관제탑 브리핑</h1>
+<p class="date">2026년 12월 1일 · 화요일</p>
+<p class="opening">12월의 첫날, 화요일 아침입니다. 한 시인은 날마다 종이에 날짜부터 적었고, 날짜를 적고 나면 &ldquo;나는 괜찮다, 쓰는 자리까지 왔다&rdquo;고 느꼈다고 합니다.<br>
+오늘 하늘의 결은 <b>날짜를 적는 일</b>입니다. 끝달의 첫 장은 한 해를 마감하는 자리이면서, 다 가지 못한 길을 다음에게 넘기는 자리이기도 합니다.</p>
+</header>
+
+<div class="body">
+
+<!--NEWS-->
+<section>
+<div class="h"><span class="em">🛰</span><h2>오늘의 항로 통보</h2><span class="sub">행정·사회·문화, 그리고 AI</span></div>
+
+<div class="news"><span class="title">⚖️ 행정 — 공무원 &lsquo;난임 휴직&rsquo;, 이번 주 수요일(12월 3일)부터 시행</span>
+<a class="src" href="https://news.nate.com/view/20260917n18366" target="_blank" rel="noopener">행안부·인사처 보도자료 · 네이트 뉴스 (09-17 입법예고) ↗</a>
+<p>지난 6월 개정된 국가공무원법·지방공무원법에 따라 난임 휴직이 별도의 청원휴직 사유로 신설되어 12월 3일 시행됩니다. 그동안 난임 치료가 필요한 공무원은 질병 휴직을 써야 했습니다. 인사권자는 원칙적으로 허가해야 하고, 휴직 기간이 출산하려는 자녀당 2년 이상이거나 인력 운용상 특별히 필요한 경우에만 허가 여부를 따질 수 있습니다. 시행 전에는 종전처럼 질병 휴직을 쓸 수 있습니다.</p>
+<p><b>기다림을 &lsquo;병&rsquo;이 아닌 제 이름으로 부르게 된 변화</b>입니다. 현장에서는 증빙서류와 복무 관리 지침이 어떻게 정비되는지 함께 볼 필요가 있습니다.</p></div>
+
+<div class="news"><span class="title">⚖️ 공공기관 — 근로복지공단 노조 천막농성, 12월 8일 전면파업 여부 결정</span>
+<a class="src" href="https://www.speconomy.com/news/articleView.html?idxno=420532" target="_blank" rel="noopener">스페셜경제 (11-30) ↗</a>
+<p>근로복지공단 소속 7개 노조가 임금 갈등으로 천막농성에 들어갔고, 12월 8일 보험·의료 부문 전면파업 여부를 정하기로 했습니다. 기사에 따르면 공단 정규직 평균연봉은 공기업·준정부기관 88곳 중 79위이고, 2021년 이후 신규 직원 2,367명 가운데 640명(27%)이 그만두었습니다. 국회 상임위는 인건비 64억여 원 증액안을 의결했으나 예결위 심의가 남아 있습니다.</p>
+<p>산재·고용보험 창구를 지키는 사람이 넷 중 하나 떠나는 구조입니다. 숫자는 처우 문제이면서, <b>경험이 다음 사람에게 넘어가지 못한다는 신호</b>이기도 합니다.</p></div>
+
+<div class="news"><span class="title">🌍 노동 — 석탄발전 폐지 노동자 고용 논의, &lsquo;정의로운 전환 협의체&rsquo; 오늘 출범</span>
+<a class="src" href="https://www.fnnews.com/news/202611301346008647" target="_blank" rel="noopener">파이낸셜뉴스 (11-30) ↗</a>
+<p>기후에너지환경부가 12월 1일 오후 한국전력 남서울본부에서 &lsquo;정의로운 전환 협의체&rsquo;를 발족하고 첫 회의를 엽니다. 석탄화력 단계적 폐지 과정에서 노동자 고용안정과 직무전환 교육을 다루며, 2027년 9월 시행되는 「석탄화력발전소 노동자 및 폐지지역 지원 특별법」을 준비합니다. 공동위원장은 기후부 전력산업정책관과 대구대 교수가 맡습니다.</p>
+<p>문을 닫는 발전소에도 그다음 일자리가 있어야 합니다. <b>끝을 정하는 회의가 아니라 끝 다음을 정하는 회의</b>라는 점이 이 협의체의 무게입니다.</p></div>
+
+<div class="news"><span class="title">✍️ 글쓰기 — 당진 &lsquo;글담&rsquo; 아홉 명, 두 번째 동인지 「&lsquo;1인 1책&rsquo;이 목표였는데, 첫 책은 시작이었다」</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003289303" target="_blank" rel="noopener">오마이뉴스 시민기자 김정아 (11-30) ↗</a>
+<p>2024년 &lsquo;1인 1책 에세이 글쓰기 프로젝트&rsquo; 2기에서 만난 아홉 명이 3년째 매달 모임을 이어 오며, 11월 28일 두 번째 동인지 출판기념회를 열었습니다. 지난해 12월 창간호를 낸 뒤 1년 만입니다. 안내문에는 &ldquo;함께 쓰고, 함께 읽고, 함께 성장하는 시간&rdquo;이라 적었습니다.</p>
+<p>한 권으로 끝나는 프로그램이 아니라 매달 다시 모이는 자리가 두 번째 책을 만들었습니다. 글쓰기 수업을 여는 사람에게 <b>&lsquo;수료 이후&rsquo;를 설계하라</b>는 사례로 읽힙니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·출판 — AI 탐지기에 걸린 소설가, &ldquo;초고와 손메모가 있다&rdquo;</span>
+<a class="src" href="https://www.thebookseller.com/news/author-denies-allegations-she-used-ai-to-write-book-after-novel-dropped-by-agent" target="_blank" rel="noopener">The Bookseller (11-26) ↗</a>
+<p>소설가 캐스린 오코너 머튼스가 장편 『Wild Horse Country』를 AI로 썼다는 의혹을 부인하는 성명을 냈습니다. 그는 직접 썼음을 보여 줄 초고, 손으로 쓴 메모, 조사 자료가 있다고 밝혔습니다. 다른 보도에 따르면 의혹은 한 AI 탐지기 결과에서 나왔고, 다른 탐지기들은 같은 글을 걸러 내지 않았습니다. (본문 대부분은 유료 구간이라 표제와 요약까지만 확인했습니다.)</p>
+<p>탐지기 하나의 판정이 작가의 이름을 흔드는 시대에, 결국 증인이 되어 준 것은 날짜가 붙은 초고였습니다. <b>쓰는 과정을 남겨 두는 습관이 곧 쓰는 사람의 보험</b>이 됩니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·교육 — 경기 &lsquo;AI 시대 학교와 교사&rsquo; 좌담회, 오늘 두 번째 자리</span>
+<a class="src" href="https://nwww.newsis.com/view/NISX20261123_0003879842" target="_blank" rel="noopener">뉴시스 (11-23) ↗</a>
+<p>경기도교육청미래과학교육원이 인공지능 확산 속 학교와 교사의 역할을 묻는 &lsquo;2026 경기 인공지능 교육 좌담회&rsquo;를 남부청사에서 두 차례 엽니다. 첫 자리는 11월 23일이었고, 두 번째 자리가 12월 1일까지 이어지는 일정입니다.</p>
+<p>도구를 들이는 논의에서 &lsquo;가르치는 사람의 주도성&rsquo;을 묻는 논의로 옮겨 가고 있습니다. AI 수업에서도 <b>AI를 누가 쥐고 있는지를 먼저 묻는 틀</b>로 빌려 쓸 만합니다.</p></div>
+</section>
+
+<!--LIGHTHOUSE-->
+<section>
+<div class="h"><span class="em">🗼</span><h2>등대 — 오늘의 글감</h2><span class="sub">결: 날짜를 적는 일</span></div>
+
+<div class="pick"><span class="field">🖋 글쓰기·창작</span>
+<span class="title">윌리엄 스태퍼드의 &lsquo;하루 한 장&rsquo;, 맨 위에는 날짜</span>
+<a class="src" href="https://49writers.org/four-elements-of-daily-writing-page-in" target="_blank" rel="noopener">킴 스태퍼드 · Powell's Books 블로그(2014) 재게재 · 49 Writers ↗</a>
+<p>시인 윌리엄 스태퍼드는 40년 동안 날마다 썼고, 아들 킴 스태퍼드는 그 한 장에 네 가지가 있었다고 정리합니다. 날짜, 최근 겪은 일의 산문 메모 몇 줄, 홀로 서는 한 문장(아포리즘), 그리고 시가 되다 만 몇 줄. 스태퍼드는 날짜를 적는 순간 &ldquo;괜찮다, 쓰는 자리까지 왔다&rdquo;고 느꼈다고 합니다. 쓸 만한 글이 나온 날은 여드레에 하루 정도였습니다.</p>
+<p>12월 첫날에 가장 쉽게 빌릴 수 있는 형식입니다. 대단한 결산 대신, <b>날짜 한 줄로 오늘을 출석시키는 일</b>입니다.</p></div>
+
+<div class="pick"><span class="field">🧭 심리·자아</span>
+<span class="title">&lsquo;새 출발 효과&rsquo;, 달의 첫날이 문턱이 되는 이유</span>
+<a class="src" href="https://knowledge.wharton.upenn.edu/article/need-fresh-start-heres-begin/" target="_blank" rel="noopener">Dai·Milkman·Riis, Management Science(2014) · Knowledge at Wharton ↗</a>
+<p>연구진은 구글의 &lsquo;다이어트&rsquo; 검색, 헬스장 출석, 목표 약속 사이트 기록을 살펴, 새 주·새 달·새해·생일 같은 &lsquo;시간의 이정표&rsquo; 뒤에 목표 행동이 늘어난다는 것을 보였습니다. 밀크먼은 새 출발이 &ldquo;과거의 나와 과거의 실패로부터 떨어진 느낌&rdquo;을 준다고 설명합니다. 다만 이 동기는 짧게 지나갈 수 있고, 그래도 시작에는 충분하다고 덧붙입니다.</p>
+<p>오늘이 바로 그런 이정표입니다. 공무원에게는 연말 업무 정리의 첫 줄을, 쓰는 사람에게는 <b>미뤄 둔 원고의 첫 장을 오늘에 걸어 둘 수</b> 있습니다.</p></div>
+
+<div class="pick"><span class="field">📜 고전·인문</span>
+<span class="title">『전도서』 3장, &ldquo;범사에 기한이 있고&rdquo;</span>
+<a class="src" href="https://www.blueletterbible.org/kor/ecc/3" target="_blank" rel="noopener">『전도서』 3장 1~8절 ↗</a>
+<p>&ldquo;범사에 기한이 있고 천하 만사가 다 때가 있나니.&rdquo; 이어 심을 때와 뽑을 때, 헐 때와 세울 때, 찾을 때와 잃을 때를 짝지어 늘어놓습니다. 한쪽만 옳은 때가 아니라, 짝을 이룬 두 때가 모두 삶의 일부라는 구성입니다.</p>
+<p>한 해의 마지막 달은 &lsquo;못 다 한 것&rsquo;을 세기 쉬운 달입니다. 이 장은 그 셈을 <b>&lsquo;아직 오지 않은 때&rsquo;로 바꿔 읽게</b> 해 줍니다. 간직할 때와 버릴 때를 가르는 일은 연말 서류 정리에도, 원고 퇴고에도 그대로 쓰입니다.</p></div>
+
+<div class="pick"><span class="field">🇰🇷 한국어 인문·에세이</span>
+<span class="title">홍영미 「생애 첫 김장 도전... 요양원에 계신 두 엄마가 그리운 밤」</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003288865" target="_blank" rel="noopener">오마이뉴스 사는이야기 · &lsquo;할머니의 밥상 이야기&rsquo; 5회 (11-29) ↗</a>
+<p>글쓴이는 처음으로 절임배추 10kg과 양념 4kg을 주문해 혼자 김장을 했습니다. 해마다 김장을 맡던 친정어머니는 뇌경색을 겪었고, 시어머니는 요양원에 계십니다. 늘 &ldquo;힘드시니 제발 하지 마시라&rdquo;고 말리던 쪽이었는데, 이제 딸네 몫과 12월 대구 집 몫까지 담글 계획을 세웁니다.</p>
+<p>한 집의 손맛이 다음 사람의 손으로 넘어가는 순간을 기록한 글입니다. <b>넘겨받는 사람은 대개 준비가 끝난 뒤가 아니라, 준비가 안 된 채로 그 자리에 섭니다.</b></p></div>
+
+
+</section>
+
+<!--POST-->
+<section>
+<div class="h"><span class="em">✈️</span><h2>우편기 — 오늘 배달된 한 문장</h2></div>
+<div class="letter">
+<p class="pt">— 오늘 배달 —</p>
+<p class="verse">&ldquo;이 대담한 새들은 모두 먼 곳으로,
+가장 먼 곳으로 날아간다.
+분명 어딘가에서 그들은 더 날지 못하고
+돛대나 메마른 암초 위에 내려앉으리라. &hellip;
+우리의 위대한 스승과 선구자들도 모두 끝내 멈춰 섰다. &hellip;
+나와 너에게도 그렇게 되리라!
+하지만 그것이 나와 너에게 무슨 상관인가!
+다른 새들이 더 멀리 날아가리라!&rdquo;</p>
+<p class="cite">프리드리히 니체, 『아침놀(Morgenröte)』 제5권 575절 「우리, 정신의 비행사들!(Wir Luft-Schifffahrer des Geistes!)」 (1881) — 『아침놀』의 마지막 절
+<span class="orig">&bdquo;Alle diese kühnen Vögel, die in&rsquo;s Weite, Weiteste hinausfliegen, — gewiss! irgendwo werden sie nicht mehr weiter können und sich auf einen Mast oder eine kärgliche Klippe niederhocken &hellip; Alle unsere großen Lehrmeister und Vorläufer sind endlich stehen geblieben &hellip; auch mir und dir wird es so ergehen! Was geht das aber mich und dich an! Andere Vögel werden weiter fliegen!&ldquo;</span></p>
+<p class="cite"><a class="src" href="https://www.textlog.de/nietzsche/schriften/morgenroete/wir-luft-schifffahrer-des-geistes" target="_blank" rel="noopener">textlog.de 독일어 원문 ↗</a></p>
+<p class="memo"><b>배달 메모</b> &mdash; 니체는 『아침놀』 한 권을 이 절로 닫습니다. 끝장에 놓은 문장이 &lsquo;끝까지 가지 못한다&rsquo;는 고백이라는 점이 오늘과 닮았습니다. 한 해의 마지막 달 첫날, 다 날지 못한 자리를 세는 대신 &ldquo;다른 새들이 더 멀리 날아가리라&rdquo;를 먼저 읽어 봅니다.<br><br>
+그 &lsquo;다른 새&rsquo;는 다음 사람일 수도, 내년의 나일 수도 있습니다. 김장을 넘겨받은 딸처럼, 첫 책 다음 두 번째 책을 낸 아홉 명처럼요. 니체는 이 절을 &ldquo;Oder? —(아니면?)&rdquo;이라는 물음으로 끝냈습니다. <b>결론 대신 물음을 남기고 착륙하는 비행입니다.</b></p>
+</div>
+</section>
+
+
+<!--FOG-->
+<section>
+<div class="h"><span class="em">🌫</span><h2>오늘 닿지 못한 곳</h2></div>
+<div class="fog"><ul>
+<li><b>뉴스</b> — 난임 휴직 시행일(12월 3일)은 9월 17일 입법예고 보도로 확인했고, 그 뒤 시행령 최종 공포 내용은 따로 확인하지 못했습니다. 머튼스 기사는 The Bookseller 본문이 유료 구간이라 표제·요약까지만 읽었고, &lsquo;AI 탐지기 한 곳만 걸렀다&rsquo;는 대목은 다른 매체 요약에 근거합니다. 경기 AI 좌담회는 11월 23일 예고 기사이며 오늘 자리의 실제 내용은 확인하지 못했습니다. 한파 쉼터를 배달·택배기사가 거의 못 쓴다는 뉴스핌 보도(11/28)는 11월 25일 브리핑의 한파 쉼터 소식과 겹쳐 뺐습니다. 네이버클라우드 행정망 이미지 생성 AI 기사는 본문 글자가 깨져 읽지 못해 뺐습니다.</li>
+<li><b>원문</b> — 니체 575절은 textlog.de 한 곳에서 명령줄로 전문을 대조했습니다(Project Gutenberg 503, zeno.org 접속 실패). 번역은 사막여우가 옮겼습니다.</li>
+<li><b>글감</b> — 스태퍼드의 &ldquo;기준을 낮춘다&rdquo;는 널리 알려진 말은 출처마다 문장이 달라 싣지 않고, 아들 킴 스태퍼드의 글에서 확인한 날짜 대목만 실었습니다. 새 출발 효과는 Wharton 요약 기사로 확인했고, 논문의 &lsquo;달의 첫날&rsquo; 세부 수치는 보지 못했습니다. 『전도서』 본문은 검색 결과의 개역개정 문장으로 확인했습니다. 링크한 페이지는 개역한글판이라 1절이 &ldquo;천하에 범사가 기한이 있고 모든 목적이 이룰 때가 있나니&rdquo;로 조금 다릅니다.</li>
+</ul></div>
+</section>
+
+</div>
+
+<p class="closing">12월의 첫 장에 날짜 한 줄을 적어 두시면,<br><b>그것으로 오늘은 이미 출석입니다.</b> <span class="fox">🦊</span></p>
+<p class="foot">관제탑 브리핑 · 나눔용 판</p>
+
+</div>
+</body>
+</html>
