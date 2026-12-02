@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관제탑 브리핑 — 2026-12-03 (목)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#16406B;        /* 새벽 청람 — 주색 */
+    --navy-soft:#2A5E93;
+    --navy-deep:#0E2E4E;
+    --coral:#E8734A;       /* 산호 — 포인트 */
+    --coral-soft:#F4B8A0;
+    --wash:#EEF3F8;        /* 바탕 */
+    --paper:#FFFFFF;       /* 종이 */
+    --ink:#1B2530;         /* 본문 글자 */
+    --muted:#5B6672;       /* 흐린 글자 */
+    --line:#DCE4EC;
+    --tint:#F4F8FC;        /* 옅은 청람 면 */
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI",
+           "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -8%, #FFFFFF 0%, var(--wash) 58%) fixed,
+      var(--wash);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    letter-spacing:-.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 20px 96px;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 28px 70px -34px rgba(22,64,107,.40), 0 2px 0 var(--coral-soft);
+    overflow:hidden;
+  }
+
+  /* ── Header band ── */
+  .band{
+    background:linear-gradient(155deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F2F7FC;
+    padding:52px 56px 44px;
+    position:relative;
+  }
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--coral-soft),var(--coral),transparent);}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:.40em;text-transform:uppercase;
+    color:var(--coral-soft);margin:0 0 14px;}
+  .band h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;line-height:1.3;}
+  .band .date{margin:8px 0 24px;font-size:15px;font-weight:500;color:#AFCBE4;letter-spacing:0;}
+  .opening{margin:0;font-size:17px;font-weight:400;color:#E3EEF8;line-height:2.0;
+    border-left:3px solid var(--coral);padding-left:20px;}
+  .opening b{color:#FFFFFF;font-weight:700;}
+
+  /* ── Body ── */
+  .body{padding:20px 56px 52px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .h{display:flex;align-items:baseline;gap:13px;margin:0 0 26px;flex-wrap:wrap;}
+  .h .em{font-size:23px;line-height:1;}
+  .h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .h .sub{font-size:13.5px;font-weight:500;color:var(--muted);}
+
+  /* News */
+  .news{margin:0 0 28px;}
+  .news:last-child{margin-bottom:0;}
+  .news .title{display:block;font-weight:700;color:var(--ink);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;margin:0 0 4px;}
+  .src{display:inline-block;font-size:12.5px;font-weight:600;
+    color:var(--navy-soft);text-decoration:none;
+    background:var(--tint);border:1px solid var(--line);border-radius:999px;
+    padding:2px 11px;margin:4px 6px 0 0;white-space:nowrap;letter-spacing:0;}
+  .src:hover{color:#FFFFFF;background:var(--coral);border-color:var(--coral);}
+  .news p{margin:10px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .news b{font-weight:700;color:var(--navy);}
+
+  /* Reading picks */
+  .pick{margin:0 0 20px;padding:22px 26px;background:var(--tint);
+    border:1px solid var(--line);border-radius:14px;
+    border-left:4px solid var(--navy-soft);}
+  .pick .field{display:block;font-size:12px;font-weight:700;letter-spacing:.10em;
+    color:var(--coral);margin:0 0 7px;}
+  .pick .title{display:block;font-weight:700;color:var(--navy);font-size:17.5px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .pick p{margin:11px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .pick b{font-weight:700;color:var(--navy-deep);}
+  .pick .src{background:var(--paper);}
+
+  /* Lighthouse quote */
+  blockquote.quote{margin:28px 0 20px;padding:24px 28px;
+    background:linear-gradient(0deg,#E7F0F8,var(--tint));
+    border-left:4px solid var(--coral);border-radius:0 14px 14px 0;
+    font-size:19.5px;color:var(--navy);font-weight:700;line-height:1.8;
+    letter-spacing:-.015em;}
+  blockquote.quote .by{display:block;margin-top:10px;font-size:13.5px;
+    font-weight:500;color:var(--muted);letter-spacing:0;}
+  .seed{font-size:16.5px;margin:0 0 20px;line-height:1.95;}
+  .seed b{color:var(--navy);font-weight:700;}
+  .pause{background:var(--navy);color:#EAF3FA;border-radius:14px;padding:24px 28px;
+    font-size:16.5px;line-height:2.0;}
+  .pause b{color:#FFD9C8;font-weight:700;}
+
+  /* Quote letter (우편기) */
+  .letter{border:1px solid var(--coral-soft);background:#FFFBF9;border-radius:16px;
+    padding:34px 38px;}
+  .letter .pt{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 20px;
+    text-align:center;letter-spacing:.02em;}
+  .verse{margin:0;text-align:center;font-size:21px;line-height:1.95;color:var(--navy-deep);
+    font-weight:600;letter-spacing:-.02em;white-space:pre-line;}
+  .cite{text-align:center;margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.8;}
+  .cite .orig{display:block;margin-top:6px;font-size:12px;font-style:italic;color:#7C8794;}
+  .memo{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:16px;color:#3A4552;line-height:1.95;}
+  .memo b{color:var(--navy);font-weight:700;}
+
+  /* Claude lesson */
+  .lesson{background:var(--tint);border:1px solid var(--line);
+    border-radius:14px;padding:26px 30px;}
+  .lesson .lt{margin:0 0 14px;font-weight:800;color:var(--navy);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .lesson p{margin:0 0 12px;font-size:16.5px;color:var(--ink);line-height:1.95;}
+  .lesson b{font-weight:700;color:var(--navy-deep);}
+  .lesson ol{margin:0 0 12px;padding-left:22px;font-size:16.5px;line-height:1.95;}
+  .lesson li{margin:0 0 10px;}
+  .lesson .do{margin:18px 0 0;padding:18px 22px;background:var(--paper);
+    border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+    font-size:16px;color:var(--navy-soft);}
+  .lesson .do pre{margin:0 0 10px;white-space:pre-wrap;font-size:15px;line-height:1.8;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);
+    background:#E3EBF3;padding:14px 16px;border-radius:8px;}
+  code{background:#E3EBF3;padding:2px 8px;border-radius:6px;font-size:14.5px;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);}
+
+  /* Fog */
+  .fog{font-size:15.5px;color:var(--muted);line-height:1.9;}
+  .fog li{margin:0 0 12px;}
+  .fog ul{margin:0;padding-left:22px;}
+  .fog b{color:#3A4552;font-weight:600;}
+
+  /* Closing */
+  .closing{text-align:center;padding:44px 56px 12px;color:var(--navy);
+    font-size:18px;line-height:1.95;letter-spacing:-.015em;}
+  .closing b{font-weight:700;}
+  .closing .fox{font-size:23px;}
+  .foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);
+    letter-spacing:.18em;padding:10px 0 14px;}
+
+  @media (max-width:640px){
+    body{padding:24px 12px 60px;font-size:16px;}
+    .band{padding:36px 24px 30px;}
+    .band h1{font-size:29px;}
+    .body{padding:12px 24px 36px;}
+    .letter{padding:26px 22px;}
+    .verse{font-size:18.5px;}
+    .closing{padding:34px 24px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="band">
+<p class="kicker">Control Tower Briefing</p>
+<h1>관제탑 브리핑</h1>
+<p class="date">2026년 12월 3일 · 목요일</p>
+<p class="opening">12월 셋째 날, 목요일 아침입니다. 미국 시카고의 한 고등학교에서는 과목을 통과하지 못한 학생에게 F 대신 &ldquo;Not Yet(아직)&rdquo;이라는 성적을 준다고 합니다.<br>
+오늘 하늘의 결은 <b>&lsquo;아직&rsquo;이라는 성적표</b>입니다. 넘어진 자리에 낙인 대신 &lsquo;아직&rsquo;을 적어 주는 사람들, 그리고 다음 걸음까지 건너갈 시간에 대해 생각해 봅니다.</p>
+</header>
+
+<div class="body">
+
+<!--NEWS-->
+<section>
+<div class="h"><span class="em">🛰</span><h2>오늘의 항로 통보</h2><span class="sub">행정·사회·문화, 그리고 AI</span></div>
+
+<div class="news"><span class="title">⚖️ 행정 — 공노총·조국혁신당, 공무원 정년 65세 단계적 연장 법안 &ldquo;즉각 발의&rdquo; 촉구</span>
+<a class="src" href="https://www.gukjenews.com/news/articleView.html?idxno=3770254" target="_blank" rel="noopener">국제뉴스 (12-02) ↗</a>
+<p>공노총이 2일 국회 소통관에서 조국혁신당 정춘생 사무총장과 공동 기자회견을 열었습니다. 국가·지방공무원법을 고쳐 정년을 60세에서 65세로 단계적으로 늘리고, 법 시행 전에 퇴직하는 공무원에게 재임용 같은 고용연장 대책을 마련하라고 요구했습니다. 회견문은 2027년부터 퇴직과 연금 사이의 소득 공백이 3년으로 늘어난다고 짚었습니다. 공주석 위원장은 지난달 26일 삭발 뒤 무기한 단식을 이어 가고 있습니다.</p>
+<p>회견문의 &ldquo;더 이상의 기다림은 또 다른 희생을 강요하는 것&rdquo;이라는 문장이 남습니다. <b>제도가 &lsquo;아직&rsquo;에 머무는 동안, 그 시간을 건너는 비용은 개인이 치르고 있습니다.</b></p></div>
+
+<div class="news"><span class="title">🌍 사회 — 진주보호관찰소, 1년 학교생활 지킨 보호관찰 청소년 6명에게 &lsquo;12월의 크리스마스&rsquo;</span>
+<a class="src" href="https://www.newsgn.com/news/articleView.html?idxno=588977" target="_blank" rel="noopener">뉴스경남 (11-30) ↗</a>
+<p>진주보호관찰소가 1년 동안 학교생활을 성실히 이어 온 소년 보호관찰 대상자 6명에게 의류·신발 같은 생활용품을 지원합니다. 보호관찰소협의회 회장은 &ldquo;비행한 청소년이라도 잘한 점은 칭찬하며 응원해줘야 소년이 변화할 수 있다&rdquo;고 말했습니다. 소장은 학교를 그만두면 재비행으로 이어지는 경우가 많다며 학교생활을 이어 가도록 돕겠다고 밝혔습니다.</p>
+<p>잘못을 따지는 기관이 잘한 것을 세어 주는 일을 하고 있습니다. <b>비난 대신 &lsquo;이어 가도록&rsquo; 돕는 손</b>이 행정의 언어로 적힌 드문 사례입니다.</p></div>
+
+<div class="news"><span class="title">🌍 노동·AI — &ldquo;12월까지만 일해&rdquo;, AI 도입을 이유로 자리를 잃은 형부</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003290106" target="_blank" rel="noopener">오마이뉴스 사는이야기 · 한송영 (12-01) ↗</a>
+<p>IT 회사 개발자인 형부가 11월 중순 회사로부터 AI 도입에 따른 인원 감축 통보를 받고, 12월까지만 일하게 되었다는 이야기입니다. 글쓴이는 AI의 도움을 받아 일하는 것과 AI를 이유로 자리를 줄이는 것은 전혀 다른 일이라고 씁니다. 디자이너 지인도 같은 불안을 털어놓았다고 전합니다.</p>
+<p>글의 결론은 회사가 AI를 들일 때 떠나는 사람의 <b>&ldquo;준비할 시간&rdquo;</b>까지 함께 헤아려야 한다는 것입니다. AI 교육을 하는 쪽이 &lsquo;도구를 잘 쓰는 법&rsquo;과 함께 붙들어야 할 질문이기도 합니다.</p></div>
+
+<div class="news"><span class="title">✍️ 책·번역 — 2026 한국문학번역상 21명 발표, 공로상 안선재 번역가</span>
+<a class="src" href="https://www.readersnews.com/news/articleView.html?idxno=200941" target="_blank" rel="noopener">독서신문 (12-02) ↗</a>
+<p>한국문학번역원이 2026 한국문학번역상 수상자 21명을 발표하고 2일 시상식을 열었습니다. 번역대상 3명은 영어·베트남어·포르투갈어 번역서 183종 가운데서 골랐고, 번역신인상 문학 부문에는 9개 언어권에서 387건이 들어왔습니다. 공로상은 오랫동안 한국 문학을 영어로 옮겨 온 안선재 번역가가 받았습니다. 상은 2001년에 만들어졌습니다.</p>
+<p>신인상과 공로상이 한자리에 있다는 점이 오늘의 결과 닿습니다. 첫 책을 낸 사람과 수십 년을 옮겨 온 사람이 <b>같은 길의 앞뒤</b>에 서 있습니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·교육 — 미국 8개 주 학부모, 구글에 &ldquo;교육 제품에서 제미나이를 빼라&rdquo; 소송</span>
+<a class="src" href="https://www.news4jax.com/business/2026/12/02/google-faces-lawsuit-from-parents-over-ai-in-schools/" target="_blank" rel="noopener">AP · News4JAX (12-01~02) ↗</a>
+<p>8개 주 학부모들이 1일(현지시간) 텍사스 연방법원에 집단소송을 내고, 배상금이 아니라 구글 교육 제품에서 제미나이 AI를 없애라는 명령을 청구했습니다. 민주당 하원의원 세 명은 구글이 학교의 학생 AI 사용 제한을 어렵게 한다며 법무부·FTC 조사를 요청했습니다. 뉴욕과 LA 교육구는 9월에 학생의 생성형 AI 사용을 1년 유예했습니다. 구글은 소장을 검토하겠다고 밝혔습니다.</p>
+<p>&lsquo;쓰게 할 것인가&rsquo;에서 &lsquo;누가 끌 수 있는가&rsquo;로 질문이 옮겨 가고 있습니다. AI 수업에서도 <b>끄는 법과 쉬는 법</b>을 함께 가르칠 때입니다.</p></div>
+</section>
+
+<!--LIGHTHOUSE-->
+<section>
+<div class="h"><span class="em">🗼</span><h2>등대 — 오늘의 글감</h2><span class="sub">결: &lsquo;아직&rsquo;이라는 성적표</span></div>
+
+<div class="pick"><span class="field">🧭 심리·자아</span>
+<span class="title">캐럴 드웩 「The power of believing that you can improve」, &lsquo;아직&rsquo;의 힘</span>
+<a class="src" href="https://www.ted.com/talks/carol_dweck_the_power_of_believing_that_you_can_improve/transcript" target="_blank" rel="noopener">Carol Dweck · TEDxNorrkoping(2014년 11월) · TED 대본 ↗</a>
+<p>드웩은 강연을 &ldquo;The power of yet(아직의 힘)&rdquo;이라는 말로 엽니다. 시카고의 한 고등학교는 과목을 통과하지 못하면 &ldquo;Not Yet&rdquo;이라는 성적을 주었습니다. 낙제 점수를 받으면 &ldquo;나는 아무것도 아니다&rdquo;라고 생각하지만, &lsquo;아직&rsquo;을 받으면 자신이 배움의 곡선 위에 있다는 것을 알게 되고, 그 성적이 &ldquo;미래로 가는 길&rdquo;을 준다고 그는 말합니다.</p>
+<p>평가하는 자리에 앉는 사람에게 오래 남는 대목입니다. 같은 결과를 두고도 <b>어떤 낱말로 적느냐가 다음 걸음을 정합니다.</b></p></div>
+
+<div class="pick"><span class="field">🕯 현존·삶</span>
+<span class="title">브라이언 스티븐슨 『Just Mercy』, &ldquo;우리는 저지른 가장 나쁜 일보다 큰 존재다&rdquo;</span>
+<a class="src" href="https://www.litcharts.com/lit/just-mercy/characters/bryan-stevenson" target="_blank" rel="noopener">Bryan Stevenson, <i>Just Mercy</i>(2014) 서문 · 인용 확인 LitCharts ↗</a>
+<p>사형수 변호를 수십 년 해 온 스티븐슨은 서문에서, 가까이 다가가 본 경험이 겸손한 진실 몇 가지를 가르쳐 주었다고 씁니다. 그중 하나가 &ldquo;Each of us is more than the worst thing we&rsquo;ve ever done(우리 각자는 저지른 가장 나쁜 일보다 큰 존재다)&rdquo;입니다. 한 사람을 그가 한 최악의 일 하나로 다 정의하지 말라는 뜻입니다.</p>
+<p>그가 강조하는 낱말은 &lsquo;가까이(proximity)&rsquo;입니다. 멀리서는 가장 나쁜 한 장면만 보이지만, <b>곁에 서면 그 사람의 나머지가 보입니다.</b></p></div>
+
+<div class="pick"><span class="field">📜 고전·인문</span>
+<span class="title">『논어』 「자한」 9.23, &ldquo;뒤에 오는 사람을 두려워하라&rdquo;</span>
+<a class="src" href="https://zh.wikisource.org/wiki/論語/子罕第九" target="_blank" rel="noopener">『논어』 「자한(子罕)」 · 원문 위키문헌 ↗</a>
+<p>&ldquo;後生可畏, 焉知來者之不如今也?&rdquo; 공자는 뒤에 오는 젊은 사람을 두려워할 만하다고 했습니다. 앞으로 올 사람이 지금의 우리만 못하리라고 어찌 알겠느냐는 것입니다. 그리고 덧붙입니다. 마흔, 쉰이 되어도 이름이 들리지 않으면 그때는 두려워할 것이 없다고.</p>
+<p>앞 구절은 젊은이를, 뒤 구절은 나이 든 사람을 향합니다. 아직 아무것도 아닌 사람 앞에서 섣불리 판정하지 말 것, 그리고 <b>스스로에게는 &lsquo;아직&rsquo;을 핑계로 삼지 말 것</b> — 한 문장 안에 두 방향의 요구가 있습니다.</p></div>
+
+<div class="pick"><span class="field">🇰🇷 한국어 인문·에세이</span>
+<span class="title">정형미 「경찰서에서 걸려온 전화, 염색약 훔친 제자는...」</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003290257" target="_blank" rel="noopener">오마이뉴스 사는이야기 · 정형미 (2026-12-02) ↗</a>
+<p>입시 학원을 하던 시절, 중학교 3학년 제자가 마트에서 염색약을 훔쳐 경찰서에 가게 되었습니다. 마트 사장은 선생님이 보증하면 없던 일로 하겠다고 했고, 글쓴이는 아이 어머니와 상의해 방학 동안만 염색을 허락받게 했습니다. 아이는 개학 전에 머리색을 되돌렸고, 다음 방학에는 염색하지 않았습니다. 글쓴이는 소년보호기관 교직원 응원 이벤트에 &ldquo;한 아이의 실수가 인생의 낙인이 되지 않도록&rdquo;이라는 문장을 남깁니다.</p>
+<p>벌 대신 <b>허락할 수 있는 길 하나</b>를 찾아 준 어른들의 이야기입니다. 마트 사장, 선생님, 어머니 — 세 사람이 각자 &lsquo;아직&rsquo;이라고 적어 준 셈입니다.</p></div>
+
+</section>
+
+<!--POST-->
+<section>
+<div class="h"><span class="em">✈️</span><h2>우편기 — 오늘 배달된 한 문장</h2></div>
+<div class="letter">
+<p class="pt">— 오늘 배달 —</p>
+<p class="verse">&ldquo;차라투스트라는 그를 팔로 감싸 안고
+함께 걸어갔다. …
+너는 아직 자유롭지 않다,
+아직 자유를 찾고 있을 뿐이다. …
+그러나 나의 사랑과 희망을 걸고 너에게 간청한다.
+네 사랑과 희망을 내던지지 마라!&rdquo;</p>
+<p class="cite">프리드리히 니체, 『차라투스트라는 이렇게 말했다』 제1부 「산 위의 나무에 대하여(Vom Baum am Berge)」 (1883)
+<span class="orig">&bdquo;Zarathustra aber legte seinen Arm um ihn und führte ihn mit sich fort. … Noch bist du nicht frei, du suchst noch nach Freiheit. … Aber bei meiner Liebe und Hoffnung beschwöre ich dich: wirf deine Liebe und Hoffnung nicht weg!&ldquo;</span></p>
+<p class="cite"><a class="src" href="https://www.textlog.de/nietzsche/schriften/zarathustra/vom-baum-am-berge" target="_blank" rel="noopener">textlog.de 독일어 원문 ↗</a></p>
+<p class="memo"><b>배달 메모</b> &mdash; 이 장에서 젊은이는 &ldquo;나는 너무 빨리 변한다, 오늘의 나가 어제의 나를 반박한다&rdquo;며 스스로를 믿지 못하고 울음을 터뜨립니다. 차라투스트라는 판정하지 않습니다. 먼저 팔로 감싸 안고 한참을 함께 걸은 다음에야 말을 꺼냅니다.<br><br>
+그가 건넨 낱말도 &lsquo;아직(noch)&rsquo;입니다. 아직 자유롭지 않다는 말은 꾸중이 아니라 <b>아직 길 위에 있다는 확인</b>입니다. 곁에 먼저 서고, 말은 그다음에 — 염색약 제자의 선생님이 한 일과 같은 순서입니다.</p>
+</div>
+</section>
+
+<!--FOG-->
+<section>
+<div class="h"><span class="em">🌫</span><h2>오늘 닿지 못한 곳</h2></div>
+<div class="fog"><ul>
+<li><b>뉴스</b> — 다섯 건 모두 원문을 열어 대조했습니다. 진주보호관찰소 기사는 11월 30일자로, 24~48시간보다 조금 앞선 소식입니다. 12월 2일 당일 행정안전부·인사혁신처 발표는 검색으로 찾지 못했습니다. 한국문학번역상 공로상 수상자의 번역 경력(기간·권수)은 검색 요약에만 있고 기사 원문에서 확인하지 못해 적지 않았습니다. 중국 교육부의 학교 AI 교육 캠페인 기사(SCMP)는 접속이 막혀 뺐습니다. 공노총의 정년연장 요구는 11월 29일에도 다뤘으나, 이번에는 국회 공동 기자회견이라는 새 국면이라 실었습니다.</li>
+<li><b>원문</b> — 니체 문장은 textlog.de 한 곳에서 명령줄로 장 전문을 대조했습니다(한 곳 대조). 번역은 사막여우가 옮겼습니다. 10월 19일에 배달한 &ldquo;사람은 나무와 같다&rdquo; 문장과 같은 장의 다른 대목입니다. 드웩 강연은 TED 대본을, 『논어』는 중국어 위키문헌을 직접 열어 대조했습니다(ctext.org는 자동 접속을 막아 쓰지 못했습니다).</li>
+<li><b>글감</b> — 스티븐슨의 문장은 LitCharts의 서문 인용으로 확인했고, 원서 쪽수는 직접 보지 못했습니다. 이번 등대에는 🖋 글쓰기·창작 분야를 따로 두지 않았습니다. 정형미의 글은 11월 23일에 소개한 40년 일기와 필자가 같지만 다른 글입니다.</li>
+</ul></div>
+</section>
+
+</div>
+
+<p class="closing">넘어진 자리에 &lsquo;아직&rsquo;을 적어 주는 손은,<br><b>대개 그 자리를 먼저 건너와 본 사람의 손입니다.</b> <span class="fox">🦊</span></p>
+<p class="foot">관제탑 브리핑 · 나눔용 판</p>
+
+</div>
+</body>
+</html>
