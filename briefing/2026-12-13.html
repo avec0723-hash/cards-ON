@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관제탑 브리핑 — 2026-12-13 (일)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#16406B;        /* 새벽 청람 — 주색 */
+    --navy-soft:#2A5E93;
+    --navy-deep:#0E2E4E;
+    --coral:#E8734A;       /* 산호 — 포인트 */
+    --coral-soft:#F4B8A0;
+    --wash:#EEF3F8;        /* 바탕 */
+    --paper:#FFFFFF;       /* 종이 */
+    --ink:#1B2530;         /* 본문 글자 */
+    --muted:#5B6672;       /* 흐린 글자 */
+    --line:#DCE4EC;
+    --tint:#F4F8FC;        /* 옅은 청람 면 */
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI",
+           "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -8%, #FFFFFF 0%, var(--wash) 58%) fixed,
+      var(--wash);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    letter-spacing:-.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 20px 96px;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 28px 70px -34px rgba(22,64,107,.40), 0 2px 0 var(--coral-soft);
+    overflow:hidden;
+  }
+
+  /* ── Header band ── */
+  .band{
+    background:linear-gradient(155deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F2F7FC;
+    padding:52px 56px 44px;
+    position:relative;
+  }
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--coral-soft),var(--coral),transparent);}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:.40em;text-transform:uppercase;
+    color:var(--coral-soft);margin:0 0 14px;}
+  .band h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;line-height:1.3;}
+  .band .date{margin:8px 0 24px;font-size:15px;font-weight:500;color:#AFCBE4;letter-spacing:0;}
+  .opening{margin:0;font-size:17px;font-weight:400;color:#E3EEF8;line-height:2.0;
+    border-left:3px solid var(--coral);padding-left:20px;}
+  .opening b{color:#FFFFFF;font-weight:700;}
+
+  /* ── Body ── */
+  .body{padding:20px 56px 52px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .h{display:flex;align-items:baseline;gap:13px;margin:0 0 26px;flex-wrap:wrap;}
+  .h .em{font-size:23px;line-height:1;}
+  .h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .h .sub{font-size:13.5px;font-weight:500;color:var(--muted);}
+
+  /* News */
+  .news{margin:0 0 28px;}
+  .news:last-child{margin-bottom:0;}
+  .news .title{display:block;font-weight:700;color:var(--ink);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;margin:0 0 4px;}
+  .src{display:inline-block;font-size:12.5px;font-weight:600;
+    color:var(--navy-soft);text-decoration:none;
+    background:var(--tint);border:1px solid var(--line);border-radius:999px;
+    padding:2px 11px;margin:4px 6px 0 0;white-space:nowrap;letter-spacing:0;}
+  .src:hover{color:#FFFFFF;background:var(--coral);border-color:var(--coral);}
+  .news p{margin:10px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .news b{font-weight:700;color:var(--navy);}
+
+  /* Reading picks */
+  .pick{margin:0 0 20px;padding:22px 26px;background:var(--tint);
+    border:1px solid var(--line);border-radius:14px;
+    border-left:4px solid var(--navy-soft);}
+  .pick .field{display:block;font-size:12px;font-weight:700;letter-spacing:.10em;
+    color:var(--coral);margin:0 0 7px;}
+  .pick .title{display:block;font-weight:700;color:var(--navy);font-size:17.5px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .pick p{margin:11px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .pick b{font-weight:700;color:var(--navy-deep);}
+  .pick .src{background:var(--paper);}
+
+  /* Lighthouse quote */
+  blockquote.quote{margin:28px 0 20px;padding:24px 28px;
+    background:linear-gradient(0deg,#E7F0F8,var(--tint));
+    border-left:4px solid var(--coral);border-radius:0 14px 14px 0;
+    font-size:19.5px;color:var(--navy);font-weight:700;line-height:1.8;
+    letter-spacing:-.015em;}
+  blockquote.quote .by{display:block;margin-top:10px;font-size:13.5px;
+    font-weight:500;color:var(--muted);letter-spacing:0;}
+  .seed{font-size:16.5px;margin:0 0 20px;line-height:1.95;}
+  .seed b{color:var(--navy);font-weight:700;}
+  .pause{background:var(--navy);color:#EAF3FA;border-radius:14px;padding:24px 28px;
+    font-size:16.5px;line-height:2.0;}
+  .pause b{color:#FFD9C8;font-weight:700;}
+
+  /* Quote letter (우편기) */
+  .letter{border:1px solid var(--coral-soft);background:#FFFBF9;border-radius:16px;
+    padding:34px 38px;}
+  .letter .pt{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 20px;
+    text-align:center;letter-spacing:.02em;}
+  .verse{margin:0;text-align:center;font-size:21px;line-height:1.95;color:var(--navy-deep);
+    font-weight:600;letter-spacing:-.02em;white-space:pre-line;}
+  .cite{text-align:center;margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.8;}
+  .cite .orig{display:block;margin-top:6px;font-size:12px;font-style:italic;color:#7C8794;}
+  .memo{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:16px;color:#3A4552;line-height:1.95;}
+  .memo b{color:var(--navy);font-weight:700;}
+
+  /* Claude lesson */
+  .lesson{background:var(--tint);border:1px solid var(--line);
+    border-radius:14px;padding:26px 30px;}
+  .lesson .lt{margin:0 0 14px;font-weight:800;color:var(--navy);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .lesson p{margin:0 0 12px;font-size:16.5px;color:var(--ink);line-height:1.95;}
+  .lesson b{font-weight:700;color:var(--navy-deep);}
+  .lesson ol{margin:0 0 12px;padding-left:22px;font-size:16.5px;line-height:1.95;}
+  .lesson li{margin:0 0 10px;}
+  .lesson .do{margin:18px 0 0;padding:18px 22px;background:var(--paper);
+    border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+    font-size:16px;color:var(--navy-soft);}
+  .lesson .do pre{margin:0 0 10px;white-space:pre-wrap;font-size:15px;line-height:1.8;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);
+    background:#E3EBF3;padding:14px 16px;border-radius:8px;}
+  code{background:#E3EBF3;padding:2px 8px;border-radius:6px;font-size:14.5px;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);}
+
+  /* Fog */
+  .fog{font-size:15.5px;color:var(--muted);line-height:1.9;}
+  .fog li{margin:0 0 12px;}
+  .fog ul{margin:0;padding-left:22px;}
+  .fog b{color:#3A4552;font-weight:600;}
+
+  /* Closing */
+  .closing{text-align:center;padding:44px 56px 12px;color:var(--navy);
+    font-size:18px;line-height:1.95;letter-spacing:-.015em;}
+  .closing b{font-weight:700;}
+  .closing .fox{font-size:23px;}
+  .foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);
+    letter-spacing:.18em;padding:10px 0 14px;}
+
+  @media (max-width:640px){
+    body{padding:24px 12px 60px;font-size:16px;}
+    .band{padding:36px 24px 30px;}
+    .band h1{font-size:29px;}
+    .body{padding:12px 24px 36px;}
+    .letter{padding:26px 22px;}
+    .verse{font-size:18.5px;}
+    .closing{padding:34px 24px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="band">
+<p class="kicker">Control Tower Briefing</p>
+<h1>관제탑 브리핑</h1>
+<p class="date">2026년 12월 13일 · 일요일</p>
+<p class="opening">12월 둘째 일요일입니다. 이번 주 인사혁신처는 퇴직한 공무원의 경험이 쓰일 새 현장을 찾는다고 알렸고, 한 편집자는 다섯 해째 한 시인의 시를 옮기고 있는 번역가 이야기를 적었습니다.<br>
+오늘 하늘의 결은 <b>아껴 두지 않고 건네는 일</b>입니다. 애써 배운 것은 쌓아 둘 때가 아니라 다음 사람 손에 넘어갈 때 제값을 한다는 것을 봅니다.</p>
+</header>
+
+<div class="body">
+
+<!--NEWS-->
+<section>
+<div class="h"><span class="em">🛰</span><h2>오늘의 항로 통보</h2><span class="sub">행정·사회·문화, 그리고 AI</span></div>
+
+<div class="news"><span class="title">⚖️ 행정 — &ldquo;퇴직공무원 도움 필요한 새로운 현장 찾는다&rdquo;, 내년 사회공헌사업 30일까지 공모</span>
+<a class="src" href="https://www.mpm.go.kr/mpm/comm/newsPress/newsPressRelease/?boardId=bbs_0000000000000029&amp;mode=view&amp;cntId=4382" target="_blank" rel="noopener">인사혁신처 보도자료 (12-11) ↗</a>
+<p>인사혁신처는 공직에서 쌓은 경험과 전문성을 공공서비스에 쓰는 &lsquo;퇴직공무원 사회공헌사업&rsquo;의 2027년 신규사업을 12월 30일까지 공모합니다. 분야는 국민 안전·사회통합·행정혁신·경제 활성화 넷이고, 이번에는 자유 공모에 더해 &lsquo;위기가구 복지서비스 지원&rsquo;과 &lsquo;재해위험지역 안전관리 지원&rsquo; 두 가지를 지정 공모로 따로 받습니다. 국가기관·지방자치단체·공공기관·사회적기업이 신청할 수 있고, 내년 2월 최종 선정 뒤 5월부터 활동이 시작됩니다. 2017년에 시작한 이 사업에는 올해 56개 사업, 466명이 참여하고 있습니다.</p>
+<p>보도자료가 든 예는 퇴직한 축산직 공무원이 분뇨 관리에 취약한 농가를 돕는 일입니다. <b>행정력이 닿기 어려운 자리를, 그 일을 오래 해 본 사람의 손으로 메우겠다는 구상</b>입니다. 지자체도 신청 주체라는 점은 현장에서 눈여겨볼 만합니다.</p></div>
+
+<div class="news"><span class="title">🌍 사회 — 노인 일자리 신청하는 88세 할머니, 행정복지센터에서 본 것</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293057" target="_blank" rel="noopener">오마이뉴스 사는이야기 · 안혜진 (12-12) ↗</a>
+<p>글쓴이는 7일 아침 졸업증명서를 떼러 동네 행정복지센터에 갔다가, 귀가 잘 들리지 않는 할머니가 노인 일자리 신청서를 쓰는 것을 곁에서 도왔습니다. 창구에 놓인 주민등록증은 1939년생, 글쓴이의 어머니와 같은 나이였습니다. 같은 자리에서 서류를 빨리 해 달라며 목소리를 높이던 다른 할머니는 &lsquo;악성 민원&rsquo; 소리를 들었지만, 돌아서는 모습을 보니 다리를 심하게 절고 있었습니다. 글쓴이는 그 요구가 정당하다고 생각한 것은 아니지만 왜 그렇게까지 했는지는 조금 알 것 같았다고 적습니다.</p>
+<p>위의 보도자료와 나란히 읽으면 균형이 잡힙니다. <b>노년의 일은 &lsquo;경험을 건네는 일&rsquo;이기 전에 생계인 경우가 많습니다.</b> 창구 안쪽에서 일하는 사람에게는, 같은 두 시간이 사람마다 다른 무게라는 대목이 남습니다.</p></div>
+
+<div class="news"><span class="title">🌍 돌봄 — 조부모가 손자녀를 돌보는 노인일자리, 경북 13개 시·군 515명</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293103" target="_blank" rel="noopener">오마이뉴스 · 유창재 (12-10) ↗</a>
+<p>한국노인인력개발원과 경상북도는 9일 &lsquo;조부모 손자녀 돌봄 사업&rsquo; 성과공유회를 열었습니다. 한부모 가정 등 돌봄이 어려운 가정에서 조부모가 틈새 시간에 손자녀를 돌보는 일을 노인일자리로 인정하는 사업으로, 지난해 12개 시·군 480명에서 올해 13개 시·군 515명으로 늘었습니다. 개발원은 올해 사회적 가치를 약 34억 원(어르신 소득 17억 8천만 원, 무료 돌봄 약 16억 3천만 원)으로 집계했습니다.</p>
+<p>34억 원은 사업을 하는 기관이 스스로 계산한 값이라 그대로 믿기보다 참고로 둡니다. 다만 <b>이미 하고 있던 돌봄에 이름과 값을 붙여 준 설계</b>라는 점은 기억해 둘 만합니다.</p></div>
+
+<div class="news"><span class="title">✍️ 책·번역 — &ldquo;5년 기다린 번역의 위대함&rdquo;, 20년차 편집자가 AI 번역 논란을 보며 쓴 글</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293431" target="_blank" rel="noopener">오마이뉴스 사는이야기 · 신선숙 (12-13) ↗</a>
+<p>출판 편집자로 20년을 일하고 지금은 칼국숫집에서 서빙을 하는 글쓴이가, 한 출판사가 AI로 번역한 책을 가짜 번역가 이름으로 냈다가 사과한 일을 두고 쓴 글입니다. 그는 돌을 던지기보다 &ldquo;AI 번역임을 밝히고 독자에게 판단을 맡겼더라면&rdquo; 하는 서운함을 적습니다. 그리고 프랑스 시인 폴 발레리의 시 전작을 다섯 해째 옮기고 있는 번역가 성귀수 이야기를 꺼냅니다. 선금을 준 출판사는 형편이 나빠져 책을 낼 여력을 잃었고, 그 계약을 성사시킨 사람이 자신이라 5년 내내 마음이 무거웠다고 합니다.</p>
+<p><b>감추고 낸 책과, 다섯 해를 들여 건네려는 책</b>이 한 글 안에 나란히 놓여 있습니다. AI를 쓴 것보다 쓴 사실을 건네지 않은 것이 문제였다는 시각은 AI 글쓰기 교육에서도 그대로 쓸 수 있습니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·교육 — 교원 63% &ldquo;학생이 AI 산출물을 수정 없이 과제로 냈다&rdquo;</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293213" target="_blank" rel="noopener">오마이뉴스 · 윤근혁 (12-10) ↗</a>
+<p>한국교총이 11월 26일부터 12월 3일까지 전국 유·초·중·고·대학 교원 4,455명에게 물었더니 62.7%가 올해 학생이 생성형 AI 산출물을 고치지 않고 과제로 낸 일이 있었다고 답했습니다. 학생을 직접 지도한 교원만 보면 고교 84.9%, 중학교 76.7%, 초등 66.0%입니다. 먼저 필요한 조치로는 교육부의 공통 기준 마련(33.8%), 교사의 수업·과제별 활용 범위 설정(24.5%), 과제 제출 때 AI 활용 여부·범위 명시(20.3%)를 꼽았습니다.</p>
+<p>교원단체 설문이라 응답자의 체감이라는 한계는 있습니다. 그래도 위 번역 글과 같은 자리를 가리킵니다. <b>썼는지 안 썼는지보다, 어디까지 썼는지를 밝히게 하는 것</b>이 먼저라는 것입니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·행정 — 횡성군 공무원 48명, 이틀 16시간 생성형 AI 실습</span>
+<a class="src" href="https://www.gukjenews.com/news/articleView.html?idxno=3776792" target="_blank" rel="noopener">국제뉴스 · 이현복 (12-09) ↗</a>
+<p>상지대 AID사업단이 12월 4일과 11일 이틀 동안 횡성군 공무원 48명에게 문서 작성·데이터 정리·민원 응대 중심의 생성형 AI 실습 교육을 했습니다. 교육부·국가평생교육진흥원의 재직자 AI 역량 강화 사업으로, 이 사업단이 공공기관과 군 부대에 이어 기초자치단체로 대상을 넓힌 것입니다. 군 자치행정과장은 신규 공무원의 역량 강화를 목적으로 들었습니다. 같은 주 문경시와 속초시도 비슷한 교육을 했다는 보도가 있었습니다(원문은 열어 보지 못함).</p>
+<p><b>새로 들어온 사람에게 도구를 먼저 건네는 선택</b>입니다. 다만 무엇을 AI에 맡기고 무엇을 맡기지 않을지는 기사에 나오지 않습니다.</p></div>
+</section>
+
+<!--LIGHTHOUSE-->
+<section>
+<div class="h"><span class="em">🗼</span><h2>등대 — 오늘의 글감</h2><span class="sub">결: 아껴 두지 않고 건네는 일</span></div>
+
+<div class="pick"><span class="field">🖋 글쓰기·창작</span>
+<span class="title">애니 딜라드, &ldquo;나중에 쓰려고 아껴 두고 싶을 때가 지금 써야 할 때&rdquo;</span>
+<a class="src" href="https://www.themarginalian.org/2013/08/09/annie-dillard-on-writing/" target="_blank" rel="noopener">Annie Dillard, <i>The Writing Life</i>(1989) · The Marginalian (2013-08-09) ↗</a>
+<p>딜라드는 글쓰기에 대해 아는 몇 안 되는 것 가운데 하나로 이것을 듭니다. 좋은 것을 책의 뒷부분이나 다음 책을 위해 남겨 두지 말고, 매번 지금 다 쓰라는 것. 아껴 두고 싶은 마음이 들면 그것이 바로 지금 쓰라는 신호이고, 다 쓰고 나면 우물물처럼 뒤에서, 아래에서 다시 차오른다고 합니다.</p>
+<p>그는 이 말을 글 바깥으로도 넓힙니다. 배운 것을 혼자 간직하려는 마음은 부끄러운 일일 뿐 아니라 자기를 망가뜨리고, 넉넉하게 내주지 않은 것은 결국 내 것이 아니게 된다는 것입니다. 그 끝 문장이 이렇습니다. &ldquo;You open your safe and find ashes.&rdquo;(금고를 열면 재가 들어 있다.) <b>아낀다는 것이 지키는 일이 아닐 수 있다</b>는 말입니다.</p></div>
+
+<div class="pick"><span class="field">📜 고전·인문</span>
+<span class="title">키케로 『노년에 관하여』, &ldquo;누구를 위해 심느냐&rdquo; 물으면 늙은 농부가 하는 대답</span>
+<a class="src" href="https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Cicero/Cato_Maior_de_Senectute/text*.html" target="_blank" rel="noopener">Cicero, <i>De Senectute</i> 7장 24~25절 · 팰코너 영역(로브, 1923) · LacusCurtius ↗</a>
+<p>여든넷의 카토는 사비니 땅의 늙은 농부들 이야기를 합니다. 한해살이 곡식이야 누구나 한 해는 더 살 줄 알고 심지만, 그들은 자기에게 아무 이득도 돌아오지 않을 줄 알면서 나무를 심습니다. 카토는 희극 시인 카이킬리우스 스타티우스의 한 줄, &ldquo;다음 시대에 쓰일 나무를 심는다&rdquo;를 끌어옵니다.</p>
+<p>그리고 아무리 늙은 농부라도 누구를 위해 심느냐고 물으면 망설이지 않고 답할 것이라고 합니다. 조상에게서 받았으니 뒷사람에게 넘겨주는 것이라고. <b>받은 것과 건네는 것을 한 문장에 넣은 대답</b>입니다. 건넴을 베풂이 아니라 받은 것을 마저 전하는 일로 본다는 점에서, 퇴직공무원 공모를 읽는 다른 눈이 됩니다.</p></div>
+
+<div class="pick"><span class="field">🧭 심리·자아</span>
+<span class="title">루빈스타인 외, 노인들이 말하는 &lsquo;생성감&rsquo;은 앞으로만 흐르지 않는다</span>
+<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4542587" target="_blank" rel="noopener">Rubinstein 외, <i>The Gerontologist</i> 55(4), 2015 · PMC 공개본 ↗</a>
+<p>에릭슨은 다음 세대를 세우고 이끄는 데 마음을 쓰는 것을 생성감(generativity)이라 불렀습니다. 이 연구는 노인들을 깊이 면담해 그 말을 넓힙니다. 건네는 대상은 사람만이 아니라 모임, 물건, 활동이기도 하고, 그 자리는 역사·가족·개인·관계의 네 영역에 걸쳐 있다는 것입니다. 연구자들은 사람을 낱낱의 개인(individual)이 아니라 서로 이어진 존재로 보는 인류학의 말 &lsquo;분인성(dividuality)&rsquo;을 빌려 옵니다.</p>
+<p>눈에 띄는 것은 <b>과거를 향한 생성감</b>입니다. 윗세대를 돌보는 일도 자기의 뿌리를 돌보는 일이어서 건넴의 한 모양이라고 봅니다. 초록만 확인한 내용이지만, 부모와 배우자를 돌보는 시간을 &lsquo;아무것도 남기지 못하는 시간&rsquo;으로 여기지 않게 해 주는 관점입니다.</p></div>
+
+<div class="pick"><span class="field">🇰🇷 한국어 인문·에세이</span>
+<span class="title">이밀알 「여기, 우리가 그리워하던 스승이 있다」, 괴산 청천초 &lsquo;뽀뚜쌤&rsquo;</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293543" target="_blank" rel="noopener">오마이뉴스 · 이밀알 · 연재 6화 (12-12) ↗</a>
+<p>전교생 서른 명 남짓한 충북 괴산 청천초의 이상근 교사는 14년 동안 6학년 담임을 하다 이곳에서 처음 연구부장을 맡았습니다. 담임들이 수업에 집중하도록 일을 다시 짰기 때문에 그에게 일이 몰립니다. 업무 강도는 일반 학교보다 높지만 &ldquo;내가 하는 일이 가치 있게 느껴지기 때문&rdquo;에 좋다고 말합니다. 밭일은 아이들이 자기보다 능숙해서 놀랐다는 대목도 있습니다.</p>
+<p>글의 뒤쪽은 걱정입니다. 학생 수가 줄어 교원이 감축되면 그는 2027년에 학교를 떠나야 할 수 있습니다. 소제목이 &ldquo;남겨질 선생님들이 걱정되고 미안합니다&rdquo;입니다. <b>한 사람이 쌓은 것을 그 사람이 떠난 뒤에도 남게 하는 일</b>이 건넴의 가장 어려운 부분이라는 것을 보여 줍니다.</p></div>
+
+</section>
+
+<!--POST-->
+<section>
+<div class="h"><span class="em">✈️</span><h2>우편기 — 오늘 배달된 한 문장</h2></div>
+<div class="letter">
+<p class="pt">— 오늘 배달 —</p>
+<p class="verse">&ldquo;늘 제자로만 머문다면,
+그것은 스승에게 제대로 갚는 것이 아니다.
+그대들은 어찌하여
+내 화환을 쥐어뜯으려 하지 않는가?&rdquo;</p>
+<p class="cite">프리드리히 니체, 『차라투스트라는 이렇게 말했다』 제1부 「선사하는 덕에 대하여(Von der schenkenden Tugend)」 3절 (1883)
+<span class="orig">&bdquo;Man vergilt einem Lehrer schlecht, wenn man immer nur der Schüler bleibt. Und warum wollt ihr nicht an meinem Kranze rupfen?&ldquo;</span></p>
+<p class="cite"><a class="src" href="https://www.textlog.de/nietzsche/schriften/zarathustra/von-der-schenkenden-tugend" target="_blank" rel="noopener">textlog.de 독일어 원문 ↗</a></p>
+<p class="memo"><b>배달 메모</b> &mdash; 제1부의 마지막 장면입니다. 차라투스트라는 제자들에게 이제 혼자 가겠으니 너희도 혼자 가라고, 자기에게 맞서라고 말합니다. 건네는 쪽에서 보면 이 문장은 잘 건넸다는 표시가 무엇인지를 알려 줍니다. <b>받은 사람이 그대로 간직하는 것이 아니라, 받은 것을 뜯어 고쳐 제 것으로 만드는 것</b>입니다.<br><br>
+키케로의 농부는 뒷사람에게 넘겨준다고 했고, 니체는 넘겨받은 사람이 할 일을 말합니다. 건넨 것이 내가 준 모양 그대로 돌아오지 않는다면, 잘못 전해진 것이 아니라 제대로 전해진 것일 수 있습니다.</p>
+</div>
+</section>
+
+<!--FOG-->
+<section>
+<div class="h"><span class="em">🌫</span><h2>오늘 닿지 못한 곳</h2></div>
+<div class="fog"><ul>
+<li><b>뉴스</b> — 여섯 건 모두 원문을 열어 대조했습니다. 12월 8일~12일에는 브리핑이 돌지 않아 며칠 묵은 소식(9~11일)이 섞였습니다. 행정안전부의 11~12일 보도자료는 검색에 잡히지 않았습니다. 조부모 돌봄 사업의 34억 원과 교총 설문 수치는 발표한 기관의 집계이고, 번역 논란의 경위는 글쓴이의 서술과 사진 설명만 확인했습니다(출판사 사과문 원문은 열지 않아 출판사 이름은 본문에서 뺐습니다). 문경·속초의 AI 교육은 검색 요약으로만 보았습니다.</li>
+<li><b>원문</b> — 니체 문장은 textlog.de 한 곳에서 장 전문을 대조했습니다(한 곳 대조). 번역은 직접 옮겼습니다. 9월 29일에 같은 장 1절(&ldquo;선사하는 덕이 가장 높은 덕이다&rdquo;)을 보낸 적이 있고, 오늘은 3절입니다.</li>
+<li><b>글감</b> — 키케로는 LacusCurtius의 팰코너 영역으로 확인했고 라틴어 원문은 열지 못했습니다(두 곳 접속 실패). 딜라드는 The Marginalian 인용으로 확인했고 저작권이 살아 있는 책이라 한 문장만 옮기고 나머지는 풀어 썼습니다. 루빈스타인 논문은 초록만 읽었고 공저자 이름은 확인하지 못했습니다. 🌿 의미·철학과 🕯 현존·삶 칸은 오늘 비웠습니다.</li>
+<li><b>오늘 늦은 까닭</b> — 예약은 06:00이었으나 실제로 돈 시각은 19:35입니다. 아침에 읽을 한 장이 저녁에 도착했습니다.</li>
+</ul></div>
+</section>
+
+</div>
+
+<p class="closing">아껴 둔 것 하나를 꺼내 건네는 저녁 되시길.<br><b>우물은 퍼낸 뒤에 다시 찹니다.</b> <span class="fox">🦊</span></p>
+<p class="foot">관제탑 브리핑 · 나눔용 판</p>
+
+</div>
+</body>
+</html>
