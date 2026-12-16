@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관제탑 브리핑 — 2026-12-16 (수)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#16406B;        /* 새벽 청람 — 주색 */
+    --navy-soft:#2A5E93;
+    --navy-deep:#0E2E4E;
+    --coral:#E8734A;       /* 산호 — 포인트 */
+    --coral-soft:#F4B8A0;
+    --wash:#EEF3F8;        /* 바탕 */
+    --paper:#FFFFFF;       /* 종이 */
+    --ink:#1B2530;         /* 본문 글자 */
+    --muted:#5B6672;       /* 흐린 글자 */
+    --line:#DCE4EC;
+    --tint:#F4F8FC;        /* 옅은 청람 면 */
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI",
+           "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -8%, #FFFFFF 0%, var(--wash) 58%) fixed,
+      var(--wash);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    letter-spacing:-.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 20px 96px;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 28px 70px -34px rgba(22,64,107,.40), 0 2px 0 var(--coral-soft);
+    overflow:hidden;
+  }
+
+  /* ── Header band ── */
+  .band{
+    background:linear-gradient(155deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F2F7FC;
+    padding:52px 56px 44px;
+    position:relative;
+  }
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--coral-soft),var(--coral),transparent);}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:.40em;text-transform:uppercase;
+    color:var(--coral-soft);margin:0 0 14px;}
+  .band h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;line-height:1.3;}
+  .band .date{margin:8px 0 24px;font-size:15px;font-weight:500;color:#AFCBE4;letter-spacing:0;}
+  .opening{margin:0;font-size:17px;font-weight:400;color:#E3EEF8;line-height:2.0;
+    border-left:3px solid var(--coral);padding-left:20px;}
+  .opening b{color:#FFFFFF;font-weight:700;}
+
+  /* ── Body ── */
+  .body{padding:20px 56px 52px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .h{display:flex;align-items:baseline;gap:13px;margin:0 0 26px;flex-wrap:wrap;}
+  .h .em{font-size:23px;line-height:1;}
+  .h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .h .sub{font-size:13.5px;font-weight:500;color:var(--muted);}
+
+  /* News */
+  .news{margin:0 0 28px;}
+  .news:last-child{margin-bottom:0;}
+  .news .title{display:block;font-weight:700;color:var(--ink);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;margin:0 0 4px;}
+  .src{display:inline-block;font-size:12.5px;font-weight:600;
+    color:var(--navy-soft);text-decoration:none;
+    background:var(--tint);border:1px solid var(--line);border-radius:999px;
+    padding:2px 11px;margin:4px 6px 0 0;white-space:nowrap;letter-spacing:0;}
+  .src:hover{color:#FFFFFF;background:var(--coral);border-color:var(--coral);}
+  .news p{margin:10px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .news b{font-weight:700;color:var(--navy);}
+
+  /* Reading picks */
+  .pick{margin:0 0 20px;padding:22px 26px;background:var(--tint);
+    border:1px solid var(--line);border-radius:14px;
+    border-left:4px solid var(--navy-soft);}
+  .pick .field{display:block;font-size:12px;font-weight:700;letter-spacing:.10em;
+    color:var(--coral);margin:0 0 7px;}
+  .pick .title{display:block;font-weight:700;color:var(--navy);font-size:17.5px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .pick p{margin:11px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .pick b{font-weight:700;color:var(--navy-deep);}
+  .pick .src{background:var(--paper);}
+
+  /* Lighthouse quote */
+  blockquote.quote{margin:28px 0 20px;padding:24px 28px;
+    background:linear-gradient(0deg,#E7F0F8,var(--tint));
+    border-left:4px solid var(--coral);border-radius:0 14px 14px 0;
+    font-size:19.5px;color:var(--navy);font-weight:700;line-height:1.8;
+    letter-spacing:-.015em;}
+  blockquote.quote .by{display:block;margin-top:10px;font-size:13.5px;
+    font-weight:500;color:var(--muted);letter-spacing:0;}
+  .seed{font-size:16.5px;margin:0 0 20px;line-height:1.95;}
+  .seed b{color:var(--navy);font-weight:700;}
+  .pause{background:var(--navy);color:#EAF3FA;border-radius:14px;padding:24px 28px;
+    font-size:16.5px;line-height:2.0;}
+  .pause b{color:#FFD9C8;font-weight:700;}
+
+  /* Quote letter (우편기) */
+  .letter{border:1px solid var(--coral-soft);background:#FFFBF9;border-radius:16px;
+    padding:34px 38px;}
+  .letter .pt{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 20px;
+    text-align:center;letter-spacing:.02em;}
+  .verse{margin:0;text-align:center;font-size:21px;line-height:1.95;color:var(--navy-deep);
+    font-weight:600;letter-spacing:-.02em;white-space:pre-line;}
+  .cite{text-align:center;margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.8;}
+  .cite .orig{display:block;margin-top:6px;font-size:12px;font-style:italic;color:#7C8794;}
+  .memo{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:16px;color:#3A4552;line-height:1.95;}
+  .memo b{color:var(--navy);font-weight:700;}
+
+  /* Claude lesson */
+  .lesson{background:var(--tint);border:1px solid var(--line);
+    border-radius:14px;padding:26px 30px;}
+  .lesson .lt{margin:0 0 14px;font-weight:800;color:var(--navy);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .lesson p{margin:0 0 12px;font-size:16.5px;color:var(--ink);line-height:1.95;}
+  .lesson b{font-weight:700;color:var(--navy-deep);}
+  .lesson ol{margin:0 0 12px;padding-left:22px;font-size:16.5px;line-height:1.95;}
+  .lesson li{margin:0 0 10px;}
+  .lesson .do{margin:18px 0 0;padding:18px 22px;background:var(--paper);
+    border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+    font-size:16px;color:var(--navy-soft);}
+  .lesson .do pre{margin:0 0 10px;white-space:pre-wrap;font-size:15px;line-height:1.8;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);
+    background:#E3EBF3;padding:14px 16px;border-radius:8px;}
+  code{background:#E3EBF3;padding:2px 8px;border-radius:6px;font-size:14.5px;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);}
+
+  /* Fog */
+  .fog{font-size:15.5px;color:var(--muted);line-height:1.9;}
+  .fog li{margin:0 0 12px;}
+  .fog ul{margin:0;padding-left:22px;}
+  .fog b{color:#3A4552;font-weight:600;}
+
+  /* Closing */
+  .closing{text-align:center;padding:44px 56px 12px;color:var(--navy);
+    font-size:18px;line-height:1.95;letter-spacing:-.015em;}
+  .closing b{font-weight:700;}
+  .closing .fox{font-size:23px;}
+  .foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);
+    letter-spacing:.18em;padding:10px 0 14px;}
+
+  @media (max-width:640px){
+    body{padding:24px 12px 60px;font-size:16px;}
+    .band{padding:36px 24px 30px;}
+    .band h1{font-size:29px;}
+    .body{padding:12px 24px 36px;}
+    .letter{padding:26px 22px;}
+    .verse{font-size:18.5px;}
+    .closing{padding:34px 24px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="band">
+<p class="kicker">Control Tower Briefing</p>
+<h1>관제탑 브리핑</h1>
+<p class="date">2026년 12월 16일 · 수요일</p>
+<p class="opening">12월 셋째 주 수요일입니다. 어제 한 출판사의 공동대표가 물러났습니다. AI로 초벌 번역한 책에 세상에 없는 번역가의 이름을 적은 일 때문입니다. 오늘 교육부는 과제에 AI를 썼다면 어디까지 썼는지 밝히자는 원칙의 시안을 내놓았습니다.<br>
+오늘 하늘의 결은 <b>이름을 적는 일</b>입니다. 누가 했는지 적는 한 줄이 무엇을 지키는지, 그 이름은 누구의 것인지 봅니다.</p>
+</header>
+
+<div class="body">
+
+<section>
+<div class="h"><span class="em">🛰</span><h2>오늘의 항로 통보</h2><span class="sub">행정·사회·문화, 그리고 AI</span></div>
+
+<div class="news"><span class="title">✍️ 출판 — 없는 번역가의 이름을 적은 책, 글항아리 공동대표 사임</span>
+<a class="src" href="https://www.hani.co.kr/arti/culture/book/1292217.html" target="_blank" rel="noopener">한겨레 · 조해영 기자 · 2026-12-15 (16일 수정) ↗</a>
+<p>글항아리는 『분열하는 미국』을 AI로 초벌 번역한 뒤 실존하지 않는 인물을 번역자로 적어 펴냈습니다. 9일 보도가 나온 지 엿새 만인 15일 공동대표 한 사람이 대표와 편집장 자리에서 물러났고, 출판사는 당분간 신간을 내지 않겠다고 했습니다. 담당 편집자는 새 번역가를 구하자는 의견을 냈지만 받아들여지지 않았습니다. 공동대표가 13일 올린 글에 따르면 &lsquo;편집부&rsquo; 이름으로 내거나 감수자를 두자는 제안도 있었습니다.</p>
+<p>AI를 쓴 일과 이름을 지어낸 일은 다른 문제입니다. <b>&lsquo;편집부&rsquo;라고만 적었어도 독자는 물어볼 곳이 있었을 것입니다.</b> 책을 내는 사람에게 판권면 한 줄이 왜 무거운지 보여 주는 일입니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·교육 — &ldquo;AI 활용 범위를 밝힌다&rdquo;, 교육 AI 윤리원칙 4년 만의 개정 시안</span>
+<a class="src" href="https://www.etoday.co.kr/news/view/2661559" target="_blank" rel="noopener">이투데이 · 2026-12-16 (교육부 발표) ↗</a>
+<p>교육부가 &lsquo;교육분야 인공지능 윤리원칙(2026)&rsquo; 시안을 냈습니다. 학생은 과제에 AI를 썼다면 그 사실과 범위를 밝히고, 자신이 한 부분과 도움받은 부분을 나누어 적습니다. 교사와 교수도 허용 범위를 미리 알리고 자신이 만든 자료에 필요한 만큼 표시합니다. 판별 프로그램의 결과만으로 부정행위라 단정하지 않으며, 학생은 사람에 의한 재검토를 요청할 수 있습니다. 확정은 내년 신학기 전입니다.</p>
+<p>적발보다 표시를 앞에 둔 순서가 눈에 띕니다. 글쓰기 수업에서도 <b>&lsquo;썼느냐&rsquo;보다 &lsquo;어디까지가 당신이냐&rsquo;를 묻는 편</b>이 대화가 됩니다.</p></div>
+
+<div class="news"><span class="title">⚖️ 행정 — 인감증명서 발급 사실, 위임장 한 장에서 바로 통보 신청</span>
+<a class="src" href="https://www.mois.go.kr/frt/bbs/type010/commonSelectBoardArticle.do?bbsId=BBSMSTR_000000000008&amp;nttId=131793" target="_blank" rel="noopener">행정안전부 보도자료 · 2026-12-16 ↗</a>
+<p>「인감증명법 시행령」 개정안이 내일(17일)부터 내년 1월 26일까지 입법예고됩니다. 지금은 대리 발급 사실을 본인이 통보받으려면 신청서를 따로 내야 합니다. 개정안은 위임장 서식에 &lsquo;통보 신청란&rsquo;을 넣습니다. 인감이 바뀐 결과도 본인이 신청하고 동의하면 문자나 우편으로 알릴 근거를 만들고, 난민처럼 여권을 내기 어려운 외국인은 외국인등록증 등으로 확인하게 합니다.</p>
+<p>맡긴 사람이 <b>자기 이름으로 무슨 일이 일어났는지 아는 것</b>까지를 위임으로 본 개정입니다. 아직 예고 단계이고 의견을 낼 수 있습니다.</p></div>
+
+<div class="news"><span class="title">🌍 돌봄·노동 — 24시간 곁을 지켜도 내일은 약속받지 못한다</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294189" target="_blank" rel="noopener">오마이뉴스 · 신상봉(간병사) · 2026-12-16 ↗</a>
+<p>간병사인 글쓴이는 자기 일이 최소 근무 시간을 보장하지 않는 영국의 &lsquo;제로아워 계약&rsquo;과 닮았다고 적습니다. 환자가 나으면 일이 끝나고, 나빠져도 끝납니다. 그가 인용한 요양병원 간병인 7,167명 조사에서 68%는 24시간 근무였고, 병원과 직접 계약한 사람은 10%였습니다. 내년 상반기 간병 급여화 시범사업은 직접 고용을 요구하지만 일대일 개인간병까지 담는지는 확인되지 않는다고 합니다.</p>
+<p>병실을 가장 오래 지키는 사람이 병원 명부에는 없는 셈입니다. <b>헌신이라는 말로 부르기 전에 계약서에 이름을 적는 일</b>이 먼저라는 주장으로 읽었습니다. 당사자의 주장 글입니다.</p></div>
+
+<div class="news"><span class="title">🌍 가족 — 아이들의 이름을 찾아 준 아빠, 딸의 이름은 부르지 않기로 하다</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003294341" target="_blank" rel="noopener">오마이뉴스 사는이야기 · 고완석 · 2026-12-15 ↗</a>
+<p>글쓴이는 20년 가까이 아동권리 단체에서 일하며 태어난 아이가 빠짐없이 기록되도록 출생통보제 입법에 힘을 보탰습니다. 그런데 길에서 만난 중학생 딸이 밖에서는 이름을 부르지 말아 달라고 합니다. 서운해하다가 그는 이름을 가질 권리는 협약에 있어도, 그 이름이 언제 어디서 불릴지는 딸이 정할 일임을 알게 됩니다.</p>
+<p>다음에는 멀리서 웃어 주기만 하겠다는 것이 그의 결론입니다. <b>지켜 주는 일이 부르는 일에서 부르지 않는 일로 바뀌는 때</b>가 있습니다.</p></div>
+
+<div class="news"><span class="title">🤖 AI·생활 — &lsquo;모두의 AI&rsquo; 어제 출시, 전화 한 통으로도 쓴다</span>
+<a class="src" href="https://imnews.imbc.com/replay/2026/nwtoday/article/10000567_37012.html" target="_blank" rel="noopener">MBC 뉴스투데이 · 이상민 기자 · 2026-12-15 ↗</a>
+<p>14일에 예고했던 대국민 무료 서비스가 15일 오전 10시에 나왔습니다. SK텔레콤 &lsquo;에이닷올&rsquo;, KT &lsquo;이음큐브&rsquo;, 카카오 서비스 세 갈래입니다. 스마트폰이 서툴면 전용 번호로 전화를 걸어 물을 수 있고, 주민등록등본 같은 공공문서 발급도 돕습니다. 기자는 AI에게 배우자한테 대신 전화해 아이를 데려와 달라는 부탁을 전하게 해 보았습니다.</p>
+<p>창구 문턱을 낮추는 일은 반갑습니다. 한편 <b>AI가 내 이름으로 전화를 거는 날</b>이 온 만큼, 받는 사람에게 누구의 말인지 먼저 밝히는 예절도 함께 필요해 보입니다.</p></div>
+
+</section>
+
+<section>
+<div class="h"><span class="em">🗼</span><h2>등대 — 오늘의 글감</h2><span class="sub">결: 이름을 적는 일</span></div>
+
+<div class="pick"><span class="field">🖋 글쓰기·창작</span>
+<span class="title">제니퍼 크로프트, 번역가의 이름은 왜 표지에 있어야 하는가</span>
+<a class="src" href="https://www.theguardian.com/books/2021/sep/10/why-translators-should-be-named-on-book-covers" target="_blank" rel="noopener">Jennifer Croft, 「Why translators should be named on book covers」 · The Guardian · 2021-09-10 ↗</a>
+<p>올가 토카르추크의 『방랑자들』을 영어로 옮긴 번역가의 글입니다. 2016년 개편 뒤 그때까지 인터내셔널 부커상을 받은 소설 여섯 권은 어느 것도 앞표지에 번역가 이름을 싣지 않았습니다. 번역서인 줄 알면 독자가 사지 않으리라는 출판사의 짐작 때문인데, 그는 불신을 키우는 것은 번역이 아니라 그 숨김이라고 반박합니다.</p>
+<p>눈여겨볼 것은 이름을 대접이 아니라 <b>책임의 자리</b>로 본다는 점입니다. 모든 낱말을 고른 사람이 드러나야 그 선택을 물을 수 있습니다. 5년 전 글이 이번 주 뉴스에 먼저 답해 둔 듯합니다.</p></div>
+
+<div class="pick"><span class="field">🧭 심리·자아</span>
+<span class="title">드락슬러 외 「AI 유령작가 효과」, 내 글 같지 않은데 내 이름을 적는 마음</span>
+<a class="src" href="https://arxiv.org/abs/2303.03283" target="_blank" rel="noopener">Fiona Draxler 외, 「The AI Ghostwriter Effect」 · arXiv 2303.03283 (2023) · 초록 ↗</a>
+<p>연구진은 30명과 96명을 대상으로 두 번 실험했습니다. 참가자들은 AI가 써 준 글을 자기 것이라 느끼지 않으면서도, AI가 썼다고 공개하지는 않는 경향을 보였습니다. 글을 내 말투에 맞춰 주어도 이 어긋남은 그대로였습니다. 달라진 것은 하나, <b>글에 자기 손이 많이 닿을수록</b> 내 것이라는 느낌이 커졌습니다.</p>
+<p>그렇다면 숨기는 마음을 나쁜 뜻으로만 볼 일은 아닙니다. 누구에게나 생기는 틈입니다. 틈을 줄이는 길은 말투를 닮게 하는 기술보다 내가 고친 줄을 늘리는 쪽에 있습니다.</p></div>
+
+<div class="pick"><span class="field">📜 고전·인문</span>
+<span class="title">『도덕경』 2장, 공을 이루고도 그 자리에 머물지 않는다</span>
+<a class="src" href="https://zh.wikisource.org/wiki/%E9%81%93%E5%BE%B7%E7%B6%93_(%E7%8E%8B%E5%BC%BC%E6%9C%AC)" target="_blank" rel="noopener">『道德經』 2장 · 왕필본 · 중문 위키문헌 ↗</a>
+<p>2장은 &ldquo;功成而弗居。夫唯弗居，是以不去&rdquo;로 끝납니다. 공이 이루어져도 거기 머물지 않으니, 머물지 않기에 떠나지도 않는다는 뜻입니다. 이름을 적자는 오늘의 결에 노자는 반대편 추를 답니다.</p>
+<p>두 말은 부딪치지 않습니다. <b>책임을 묻는 자리에는 이름을 적고, 공을 나누는 자리에서는 한 걸음 물러나는</b> 것입니다. 거꾸로일 때, 곧 잘된 일에는 이름이 크고 잘못된 일에는 이름이 없을 때 조직이 흔들립니다.</p></div>
+
+<div class="pick"><span class="field">🇰🇷 한국어 인문·에세이</span>
+<span class="title">엄원식 「족보에는 왜 &lsquo;어머니의 이름&rsquo;이 없을까」</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003293397" target="_blank" rel="noopener">오마이뉴스 사는이야기 · 엄원식 · 2026-12-12 ↗</a>
+<p>지방에서 학예사로 일해 온 글쓴이가 한국족보박물관 학예사의 강연을 듣고 쓴 글입니다. 비문을 다듬을 때 할아버지의 행적은 빼곡한데 할머니 자리에는 성씨 한 글자뿐이었다고 합니다. 처음부터 그랬던 것은 아닙니다. 1476년 『안동권씨 성화보』는 외손을 폭넓게 실었고, 후기로 오면서 외손과 여성의 이름이 기록 밖으로 밀려났습니다.</p>
+<p>위로 4대만 헤아려도 서른 명 가운데 절반이 어머니들입니다. <b>사람이 사라진 것이 아니라 적는 방식이 지운 것</b>이라는 시선은, 집안의 이야기를 쓰려는 이에게 첫 문장의 자리를 일러 줍니다.</p></div>
+
+</section>
+
+<section>
+<div class="h"><span class="em">✈️</span><h2>우편기 — 오늘 배달된 한 문장</h2></div>
+<div class="letter">
+<p class="pt">— 오늘 배달 —</p>
+<p class="verse">&ldquo;저자의 이름이 책에 적히는 것은
+이제 관습이고 거의 의무다.
+그러나 책들이 그토록 적게 작용하는
+주된 까닭이 거기에 있다. …
+더는 개인으로 나타나지 않는 것,
+그것이 지성의 야심이다.&rdquo;</p>
+<p class="cite">프리드리히 니체, 『인간적인, 너무나 인간적인』 제2권 제1부 「여러 가지 의견과 잠언」 156절 「표지의 이름」(1879)
+<span class="orig">„Daß der Name des Autors auf dem Buche steht, ist zwar jetzt Sitte und fast Pflicht; doch ist es eine Hauptursache davon, daß Bücher so wenig wirken. … Es ist der Ehrgeiz des Intellektes, nicht mehr individuell zu erscheinen.“</span></p>
+<p class="cite"><a class="src" href="http://www.zeno.org/Philosophie/M/Nietzsche,+Friedrich/Menschliches,+Allzumenschliches/Zweiter+Band/Erste+Abteilung:+Vermischte+Meinungen+und+Spr%C3%BCche/156.+Der+Name+auf+dem+Titelblatt" target="_blank" rel="noopener">zeno.org 독일어 원문 ↗</a></p>
+<p class="memo"><b>배달 메모</b> &mdash; 오늘의 결에 정면으로 맞서는 문장이라 골랐습니다. 줄인 가운데 대목에서 니체는 좋은 책은 사람의 정수(精髓)라서 그 사람보다 값진데, 이름이 보이면 독자가 그것을 도로 개인사로 묽게 만든다고 합니다. 이름을 떼자는 말이지만, 글이 스스로 말하게 하려는 것입니다.<br><br>
+그래서 <b>지운 이름과 지어낸 이름</b>은 다릅니다. 앞의 것은 독자의 눈을 글로 돌리고, 뒤의 것은 독자의 눈을 속입니다. 니체의 야심은 이름 뒤에 숨는 일이 아니라, 이름이 없어도 설 만큼 단단한 글을 쓰는 일입니다.</p>
+</div>
+</section>
+
+<section>
+<div class="h"><span class="em">🌫</span><h2>출처에 관하여</h2></div>
+<div class="fog"><ul>
+<li><b>뉴스</b> — 교육부 보도자료는 첨부 파일로만 실려 있어 원문 대신 이투데이 기사로 읽었습니다. 글항아리 일은 한겨레 기사 두 건에 기댔고, 내부 경위 일부는 물러난 공동대표 쪽의 설명입니다. 간병사 글의 통계는 글쓴이가 인용한 수치라 조사 원문과 대조하지 못했습니다. 카카오 서비스의 이름은 보도 원문에서 확인하지 못해 적지 않았습니다. 정상회담과 탄핵을 둘러싼 정치 소식은 싣지 않았습니다.</li>
+<li><b>원문</b> — 니체 문장은 zeno.org에서 대조했고, 홍콩중문대 전자본과 The Nietzsche Channel에서도 같은 단편을 확인했습니다(철자 표기만 조금 다릅니다). 가운데 한 문장은 줄였습니다. 니체와 『도덕경』의 우리말은 직접 옮긴 것입니다.</li>
+<li><b>글감</b> — 유령작가 효과 논문은 초록만 읽었습니다. 크로프트의 글에 나오는 부커상 이야기는 2021년 기준이며 그 뒤의 표지는 확인하지 않았습니다. 족보 글은 이틀이 넘은 글이라 뉴스가 아닌 글감에 두었습니다. 의미·철학과 현존·삶 칸은 비웠습니다.</li>
+</ul></div>
+</section>
+
+</div>
+
+<p class="closing">잘한 일에는 조금 물러서도 괜찮습니다.<br><b>손이 닿은 자리에는 이름을 적는 하루 되시길.</b> <span class="fox">🦊</span></p>
+<p class="foot">관제탑 브리핑 · 나눔용 판</p>
+
+</div>
+</body>
+</html>
