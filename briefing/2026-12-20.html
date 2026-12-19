@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관제탑 브리핑 — 2026-12-20 (일)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#16406B;        /* 새벽 청람 — 주색 */
+    --navy-soft:#2A5E93;
+    --navy-deep:#0E2E4E;
+    --coral:#E8734A;       /* 산호 — 포인트 */
+    --coral-soft:#F4B8A0;
+    --wash:#EEF3F8;        /* 바탕 */
+    --paper:#FFFFFF;       /* 종이 */
+    --ink:#1B2530;         /* 본문 글자 */
+    --muted:#5B6672;       /* 흐린 글자 */
+    --line:#DCE4EC;
+    --tint:#F4F8FC;        /* 옅은 청람 면 */
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI",
+           "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -8%, #FFFFFF 0%, var(--wash) 58%) fixed,
+      var(--wash);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    letter-spacing:-.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 20px 96px;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 28px 70px -34px rgba(22,64,107,.40), 0 2px 0 var(--coral-soft);
+    overflow:hidden;
+  }
+
+  /* ── Header band ── */
+  .band{
+    background:linear-gradient(155deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F2F7FC;
+    padding:52px 56px 44px;
+    position:relative;
+  }
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--coral-soft),var(--coral),transparent);}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:.40em;text-transform:uppercase;
+    color:var(--coral-soft);margin:0 0 14px;}
+  .band h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;line-height:1.3;}
+  .band .date{margin:8px 0 24px;font-size:15px;font-weight:500;color:#AFCBE4;letter-spacing:0;}
+  .opening{margin:0;font-size:17px;font-weight:400;color:#E3EEF8;line-height:2.0;
+    border-left:3px solid var(--coral);padding-left:20px;}
+  .opening b{color:#FFFFFF;font-weight:700;}
+
+  /* ── Body ── */
+  .body{padding:20px 56px 52px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .h{display:flex;align-items:baseline;gap:13px;margin:0 0 26px;flex-wrap:wrap;}
+  .h .em{font-size:23px;line-height:1;}
+  .h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .h .sub{font-size:13.5px;font-weight:500;color:var(--muted);}
+
+  /* News */
+  .news{margin:0 0 28px;}
+  .news:last-child{margin-bottom:0;}
+  .news .title{display:block;font-weight:700;color:var(--ink);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;margin:0 0 4px;}
+  .src{display:inline-block;font-size:12.5px;font-weight:600;
+    color:var(--navy-soft);text-decoration:none;
+    background:var(--tint);border:1px solid var(--line);border-radius:999px;
+    padding:2px 11px;margin:4px 6px 0 0;white-space:nowrap;letter-spacing:0;}
+  .src:hover{color:#FFFFFF;background:var(--coral);border-color:var(--coral);}
+  .news p{margin:10px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .news b{font-weight:700;color:var(--navy);}
+
+  /* Reading picks */
+  .pick{margin:0 0 20px;padding:22px 26px;background:var(--tint);
+    border:1px solid var(--line);border-radius:14px;
+    border-left:4px solid var(--navy-soft);}
+  .pick .field{display:block;font-size:12px;font-weight:700;letter-spacing:.10em;
+    color:var(--coral);margin:0 0 7px;}
+  .pick .title{display:block;font-weight:700;color:var(--navy);font-size:17.5px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .pick p{margin:11px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .pick b{font-weight:700;color:var(--navy-deep);}
+  .pick .src{background:var(--paper);}
+
+  /* Lighthouse quote */
+  blockquote.quote{margin:28px 0 20px;padding:24px 28px;
+    background:linear-gradient(0deg,#E7F0F8,var(--tint));
+    border-left:4px solid var(--coral);border-radius:0 14px 14px 0;
+    font-size:19.5px;color:var(--navy);font-weight:700;line-height:1.8;
+    letter-spacing:-.015em;}
+  blockquote.quote .by{display:block;margin-top:10px;font-size:13.5px;
+    font-weight:500;color:var(--muted);letter-spacing:0;}
+  .seed{font-size:16.5px;margin:0 0 20px;line-height:1.95;}
+  .seed b{color:var(--navy);font-weight:700;}
+  .pause{background:var(--navy);color:#EAF3FA;border-radius:14px;padding:24px 28px;
+    font-size:16.5px;line-height:2.0;}
+  .pause b{color:#FFD9C8;font-weight:700;}
+
+  /* Quote letter (우편기) */
+  .letter{border:1px solid var(--coral-soft);background:#FFFBF9;border-radius:16px;
+    padding:34px 38px;}
+  .letter .pt{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 20px;
+    text-align:center;letter-spacing:.02em;}
+  .verse{margin:0;text-align:center;font-size:21px;line-height:1.95;color:var(--navy-deep);
+    font-weight:600;letter-spacing:-.02em;white-space:pre-line;}
+  .cite{text-align:center;margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.8;}
+  .cite .orig{display:block;margin-top:6px;font-size:12px;font-style:italic;color:#7C8794;}
+  .memo{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:16px;color:#3A4552;line-height:1.95;}
+  .memo b{color:var(--navy);font-weight:700;}
+
+  /* Claude lesson */
+  .lesson{background:var(--tint);border:1px solid var(--line);
+    border-radius:14px;padding:26px 30px;}
+  .lesson .lt{margin:0 0 14px;font-weight:800;color:var(--navy);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .lesson p{margin:0 0 12px;font-size:16.5px;color:var(--ink);line-height:1.95;}
+  .lesson b{font-weight:700;color:var(--navy-deep);}
+  .lesson ol{margin:0 0 12px;padding-left:22px;font-size:16.5px;line-height:1.95;}
+  .lesson li{margin:0 0 10px;}
+  .lesson .do{margin:18px 0 0;padding:18px 22px;background:var(--paper);
+    border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+    font-size:16px;color:var(--navy-soft);}
+  .lesson .do pre{margin:0 0 10px;white-space:pre-wrap;font-size:15px;line-height:1.8;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);
+    background:#E3EBF3;padding:14px 16px;border-radius:8px;}
+  code{background:#E3EBF3;padding:2px 8px;border-radius:6px;font-size:14.5px;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);}
+
+  /* Fog */
+  .fog{font-size:15.5px;color:var(--muted);line-height:1.9;}
+  .fog li{margin:0 0 12px;}
+  .fog ul{margin:0;padding-left:22px;}
+  .fog b{color:#3A4552;font-weight:600;}
+
+  /* Closing */
+  .closing{text-align:center;padding:44px 56px 12px;color:var(--navy);
+    font-size:18px;line-height:1.95;letter-spacing:-.015em;}
+  .closing b{font-weight:700;}
+  .closing .fox{font-size:23px;}
+  .foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);
+    letter-spacing:.18em;padding:10px 0 14px;}
+
+  @media (max-width:640px){
+    body{padding:24px 12px 60px;font-size:16px;}
+    .band{padding:36px 24px 30px;}
+    .band h1{font-size:29px;}
+    .body{padding:12px 24px 36px;}
+    .letter{padding:26px 22px;}
+    .verse{font-size:18.5px;}
+    .closing{padding:34px 24px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="band">
+<p class="kicker">Control Tower Briefing</p>
+<h1>관제탑 브리핑</h1>
+<p class="date">2026년 12월 20일 · 일요일</p>
+<p class="opening">12월 셋째 주 일요일입니다. 모레 화요일이 동지이니, 한 해에서 가장 긴 밤이 이틀 앞에 와 있습니다. 인천의 한 지하상가에서는 손님이 없어도 아침 아홉 시부터 저녁 아홉 시까지 불을 켜 둔다고 합니다.<br>오늘 하늘의 결은 <b>긴 밤에 켜 둔 불</b>입니다. 어둠을 서둘러 몰아내지 않고, 그 안에서 눈을 익히고 불 하나를 지키는 사람들을 만납니다.</p>
+</header>
+
+<div class="body">
+
+<section>
+<div class="h"><span class="em">🛰</span><h2>오늘의 항로 통보</h2><span class="sub">행정·사회·문화, 그리고 AI</span></div>
+<div class="news"><span class="title">⚖️ 행정 — 자살 사망을 줄인 지방정부에 첫 정부포상, 제주·대전·충북·양산</span>
+<a class="src" href="https://www.korea.kr/briefing/pressReleaseView.do?newsId=156794547" target="_blank" rel="noopener">국무조정실 보도자료 · 2026-12-18 ↗</a>
+<p>국무총리가 18일 자살예방에 힘쓴 지방정부 열 곳을 표창했습니다. 이 분야에 정부포상을 준 것은 처음입니다. 올해 1~8월 연령표준화 자살률은 전국 평균 14.9% 줄었고, 제주는 31.7%, 대전은 30.5% 줄었습니다. 충북은 흩어져 있던 지원을 안내서 한 권과 상담팀 하나로 모았습니다. 양산은 편의점 주류 진열장에 상담전화 109 스티커를 붙이고, 취식대에는 도움 정보를 담은 QR코드를 놓았습니다.</p>
+<p>힘든 사람에게 창구까지 오라고 하는 대신, 그 사람이 밤에 들르는 자리로 안내를 옮긴 것입니다. <b>제도를 새로 만들지 않고 놓는 자리만 바꾸어도 닿는 사람이 달라집니다.</b> 상담전화 109는 24시간 열려 있습니다.</p></div>
+
+<div class="news"><span class="title">⚖️ 치안 — 내년 474억 원 들이는 ‘안심순찰대’, 현장의 물음은 권한</span>
+<a class="src" href="https://www.hani.co.kr/arti/society/society_general/1292712.html" target="_blank" rel="noopener">한겨레 · 조서연·손지민 기자 · 2026-12-19 ↗</a>
+<p>퇴직 경찰관과 군인 등을 순찰 보조 인력으로 두는 안심순찰대가 내년 1,500여 명 규모로 시범 운영됩니다. 급여를 받고 상시 근무하지만 제지하거나 체포할 권한은 없습니다. 일선 경찰관들은 보여주기에 그칠 수 있다고 걱정하면서도, 동네의 위험을 알아보는 퇴직 경찰관의 눈에는 기대를 걸었습니다.</p>
+<p>곽대경 동국대 교수는 이름을 붙인다고 주민이 저절로 안심하지는 않는다고 짚었습니다. <b>새 사업의 이름을 짓기 전에, 현장에 선 사람이 무엇을 할 수 있고 무엇을 할 수 없는지 한 장으로 적어 두는 일이 먼저입니다.</b></p></div>
+
+<div class="news"><span class="title">🌍 사람 — 손님이 없어도 불을 켜 두는 인천 배다리 공예상가</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003295071" target="_blank" rel="noopener">오마이뉴스 인터뷰 · 김연경 · 2026-12-18 ↗</a>
+<p>배다리 지하도상가의 공방들은 문이 잠겨 있어도 불이 켜져 있습니다. 가죽공방의 유희영 작가는 사람이 없다고 불을 끄면 상가 전체가 어두워지고, 지나는 이들이 무서울 수 있다고 말합니다. 작가가 나오지 못한 날에는 경비반장과 환경미화 반장이 대신 불을 켜 주기도 합니다.</p>
+<p>행정이 새겨들을 대목도 있습니다. 구청이 지상 상가의 공예 가게에 임대료를 일부 지원했는데, 지원이 끝난 뒤 임대료가 올라 떠난 가게들이 있었다고 합니다. <b>지원 사업은 시작하는 날만큼 끝나는 다음 날을 함께 설계해야 합니다.</b></p></div>
+
+<div class="news"><span class="title">🌍 돌봄 — 혼자 사는 치매 환자의 일상, 복지부 숏드라마 ‘잊어도 살아지는 날들’</span>
+<a class="src" href="https://www.hani.co.kr/arti/society/rights/1292683.html" target="_blank" rel="noopener">한겨레 · 허윤희 기자 · 2026-12-19 ↗</a>
+<p>보건복지부가 17일 3부작 숏드라마를 공개했습니다. 주인공은 혼자 사는 60대 출판기획자입니다. 약속을 자꾸 잊지만 치매안심센터와 지인들의 도움으로 일상을 이어 갑니다. 복지부는 65세 이상 추정 치매환자가 올해 100만 명을 넘었다고 봅니다. 신경과 전문의의 자문을 여러 차례 받아 건망증과 경도인지장애, 경증 치매의 차이를 그렸습니다.</p>
+<p>기획한 사무관은 정책 홍보가 공감을 얻으려면 내 이야기일 수 있음을 보여 주어야 한다고 말합니다. <b>제도 이름을 앞세우지 않고 한 사람의 하루에서 시작한 안내문</b>입니다.</p></div>
+
+<div class="news"><span class="title">✍️ 책방 — 시골길 끝 ‘그림책꽃밭’, “저 다시 올게요, 꼭 올게요”</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003295709" target="_blank" rel="noopener">오마이뉴스 · 최미향 · 2026-12-19 ↗</a>
+<p>충남 당진 월곡리에서 김미자 대표가 여덟 해째 그림책 서점을 지키고 있습니다. 도서관 강의에서 만난 한 할머니는 평생 농사를 지어 왔고, 갓 태어난 손녀와 그림책 읽을 날을 기다렸습니다. 네댓 해 뒤 유치원 체험을 온 아이의 이름표에 그 손녀의 이름이 적혀 있었습니다.</p>
+<p>그는 이제 한국전쟁을 겪은 마을 어르신들의 이야기를 듣고 작은 책으로 남기고 싶어 합니다. 구로동에서 시작한 글쓰기 모임도 열다섯 해째입니다. <b>지금 여섯 명이지만 이어지고 있습니다.</b></p></div>
+
+<div class="news"><span class="title">🤖 AI·의료 — AI를 걱정하는 의사들이 AI를 가르치고 있다</span>
+<a class="src" href="https://www.theguardian.com/technology/2026/dec/18/doctors-training-ai" target="_blank" rel="noopener">The Guardian · Varsha Bansal · 2026-12-18 (영문) ↗</a>
+<p>의사들이 부업으로 AI에게 영상 판독과 진료 기록 요약을 가르치는 일이 늘었습니다. 한 중개 업체는 등록한 의료인이 전 세계 20만 명을 넘는다고 밝혔습니다. 참여한 의사 제프리 황은 안전하게 만드는 데 힘을 보태고 싶다면서도, 판독을 AI가 다 맡으면 그 일을 할 줄 아는 의사가 남지 않을까 걱정합니다.</p>
+<p>또 다른 의사는 자기가 돕는 기술이 어디에 쓰이는지 거의 알지 못했다고 합니다. 보고서든 판독이든 물음은 같습니다. <b>맡긴 뒤에도 틀린 곳을 알아볼 만큼은 손에 익혀 두고 있는가.</b> 실무자 AI 교육에서 함께 다룰 만합니다.</p></div>
+
+</section>
+
+<section>
+<div class="h"><span class="em">🗼</span><h2>등대 — 오늘의 글감</h2><span class="sub">결: 긴 밤에 켜 둔 불</span></div>
+<div class="pick"><span class="field">🖋 글쓰기·창작</span>
+<span class="title">에밀리 디킨슨, 어둠에 눈을 맞추면 삶은 ‘거의’ 똑바로 걷는다</span>
+<a class="src" href="https://allpoetry.com/We-grow-accustomed-to-the-Dark" target="_blank" rel="noopener">Emily Dickinson, 「We grow accustomed to the Dark」(1862년 무렵) · 영어 원문 ↗</a>
+<p>이웃이 등불을 들고 배웅하다 문을 닫으면, 길에 남은 사람은 한순간 발을 헛디딥니다. 그러다 눈이 어둠에 맞춰지고 길을 마주합니다. 디킨슨은 이 흔한 저녁을 마음속의 더 큰 어둠으로 옮겨 놓습니다. 거기서는 가장 용감한 사람도 더듬거리고, 때로는 나무에 이마를 정통으로 부딪칩니다.</p>
+<p>시는 어둠이 걷혔다고 말하지 않습니다. 어둠이 달라졌거나 보는 눈이 한밤에 맞춰졌거나, 둘 중 하나라고만 합니다. 마지막 줄의 <b>almost(거의)</b> 한 낱말이 이 시를 정직하게 붙듭니다. 힘든 때를 지나온 글을 쓸 때, 다 나았다고 적고 싶어지는 자리에서 떠올릴 만한 낱말입니다.</p></div>
+
+<div class="pick"><span class="field">🧭 심리·자아</span>
+<span class="title">카리 라이보위츠, 해가 뜨지 않는 도시 사람들의 겨울 마음가짐</span>
+<a class="src" href="https://www.npr.org/2024/12/13/g-s1-38069/how-to-embrace-cold-dark-long-winters" target="_blank" rel="noopener">NPR Life Kit 인터뷰 · Kari Leibowitz · 2024-12-13 (영문) ↗</a>
+<p>건강심리학자 라이보위츠는 두 달 동안 해가 뜨지 않는 노르웨이 트롬쇠로 갔습니다. 그곳 사람들은 긴 겨울을 우울한 철로만 여기지 않았습니다. 그의 조사에서는 북쪽에 살수록 겨울을 더 좋게 바라보았습니다. 노르웨이 사람 238명에게 한 번 물은 조사라서, 마음가짐이 행복을 만들었다고 단정할 수는 없습니다.</p>
+<p>그가 권하는 일은 작습니다. 천장의 큰 불을 끄고 낮은 등이나 초를 켜는 것입니다. 겨울에 피곤하다는 친구에게는 <b>잘못된 게 없다고, 기후가 있는 행성에 사는 생물일 뿐이라고</b> 말해 준다고 합니다. 다만 계절마다 깊어지는 우울은 마음가짐으로 버틸 일이 아니라 진료를 받을 일입니다.</p></div>
+
+<div class="pick"><span class="field">📜 고전·인문</span>
+<span class="title">『주역』 복괘, 동짓날 임금은 관문을 닫았다</span>
+<a class="src" href="https://www.eee-learning.com/book/neweee24" target="_blank" rel="noopener">『周易』 復卦 象傳 · 원문과 주석(易學網, 중문) ↗</a>
+<p>복괘(復卦)는 맨 아래 한 줄만 양이고 그 위 다섯 줄이 모두 음입니다. 예부터 동지에 짝지어 온 괘입니다. 「상전」은 이렇게 풉니다. 우레가 땅속에 있는 것이 복이니, 옛 임금은 이를 보고 <b>동짓날에 관문을 닫아</b>(至日閉關) 장사꾼과 나그네가 다니지 않게 하고 자신도 지방을 살피러 나서지 않았다.</p>
+<p>빛이 돌아오기 시작하는 날이라면 문을 활짝 열 법한데 거꾸로 닫았습니다. 갓 돌아온 기운은 아직 땅속의 우레처럼 여려서 쉬게 했다는 풀이가 전해집니다. 새 계획이 쏟아지는 연말에, 나라가 하루 멈추는 일을 제도로 적어 둔 문장입니다.</p></div>
+
+<div class="pick"><span class="field">🇰🇷 한국어 인문·에세이</span>
+<span class="title">황진이, 동짓달 긴 밤의 허리를 베어 내다</span>
+<a class="src" href="https://ko.wikisource.org/wiki/%EB%8F%99%EC%A7%93%EB%8B%AC_%EA%B8%B0%EB%82%98%EA%B8%B4_%EB%B0%A4%EC%9D%84" target="_blank" rel="noopener">『청구영언』 수록 시조 · 위키문헌 ↗</a>
+<a class="src" href="https://encykorea.aks.ac.kr/Article/E0065346" target="_blank" rel="noopener">황진이 · 한국민족문화대백과사전 ↗</a>
+<p>“동짓달 기나긴 밤을 한 허리를 베어 내어 / 춘풍 이불 아래 서리서리 넣었다가 / 어론 님 오신 날 밤이어든 굽이굽이 펴리라.” 『청구영언』에 실린 시조를 오늘 표기로 옮긴 것입니다. 남아도는 긴 밤을 잘라 이불 밑에 개어 두었다가, 짧아서 아쉬울 밤에 이어 붙이겠다는 셈입니다.</p>
+<p>외롭다는 말은 한 번도 나오지 않습니다. <b>베다, 넣다, 펴다. 손이 하는 동사 셋</b>이 기다림을 다 말합니다. 감정의 이름을 지우고 그때 손이 무엇을 하고 있었는지만 적어 보는 연습에 이보다 짧은 본보기는 드뭅니다.</p></div>
+
+</section>
+
+<section>
+<div class="h"><span class="em">✈️</span><h2>우편기 — 오늘 배달된 한 문장</h2></div>
+<div class="letter">
+<p class="pt">— 오늘 배달 —</p>
+<p class="verse">“밤이다. 이제 솟아오르는 모든 샘이 더 크게 말한다.
+그리고 나의 영혼 또한 솟아오르는 샘이다.”</p>
+<p class="cite">프리드리히 니체, 『차라투스트라는 이렇게 말했다(Also sprach Zarathustra)』 제2부 「밤의 노래(Das Nachtlied)」(1883)
+<span class="orig">„Nacht ist es: nun reden lauter alle springenden Brunnen. Und auch meine Seele ist ein springender Brunnen.“</span></p>
+<p class="cite"><a class="src" href="http://www.zeno.org/Philosophie/M/Nietzsche,+Friedrich/Also+sprach+Zarathustra/Zweiter+Teil.+Also+sprach+Zarathustra/Das+Nachtlied" target="_blank" rel="noopener">zeno.org 독일어 원문 ↗</a>
+<a class="src" href="https://www.gutenberg.org/ebooks/7205" target="_blank" rel="noopener">Project Gutenberg 독일어 전문 ↗</a></p>
+<p class="memo"><b>배달 메모</b> — 샘은 낮에도 솟습니다. 밤이 되어 둘레가 조용해지니 비로소 크게 들릴 뿐입니다. 낮 동안 일과 사람에 묻혀 있던 말이 밤에 또렷해지는 까닭도 그와 비슷하겠습니다.<br><br>그런데 노래를 더 읽으면 뜻밖의 고백이 나옵니다. 차라투스트라는 늘 빛을 내어 주는 쪽이라 <b>받는 이의 행복을 모른다</b>고 말합니다. 이 밤의 노래는 주기만 해 온 이의 외로움을 품고 있습니다. 불을 켜 두는 사람에게도 남이 켜 둔 불 곁에 앉는 밤이 있어야 합니다.</p>
+</div>
+</section>
+
+<section>
+<div class="h"><span class="em">🌫</span><h2>오늘 닿지 못한 곳</h2></div>
+<div class="fog"><ul>
+<li><b>뉴스</b> — 새벽에 지어 20일 자 보도는 없고, 소식은 모두 18일과 19일 것입니다. 국무조정실 자료는 정책브리핑에 실린 요약문까지 읽었고 첨부 문서는 열지 않았습니다. 정상회담과 탄핵을 둘러싼 정치 소식, 대전 숙박시설 화재는 싣지 않았습니다.</li>
+<li><b>뺀 것</b> — ‘모두의 AI’ 출시 사흘 이용자 수가 발표되었지만 제목의 숫자만 확인되어 뺐습니다.</li>
+<li><b>원문</b> — 니체 문장은 zeno.org와 Project Gutenberg 두 곳에서 대조했습니다. 디킨슨의 시는 한 곳에서만 원문을 보았고, 쓴 해는 연구자들의 추정입니다. 황진이는 태어나고 죽은 해가 전하지 않습니다. 니체·디킨슨·『주역』의 우리말은 직접 옮긴 것입니다.</li>
+<li><b>글감</b> — 라이보위츠의 책과 논문은 보지 못했고 인터뷰와 소개 기사로 읽었습니다. 🌿 의미·철학과 🕯 현존·삶 칸은 비웠습니다.</li>
+</ul></div>
+</section>
+
+</div>
+
+<p class="closing">밤이 가장 길다는 말은, 모레부터 조금씩 짧아진다는 말이기도 합니다.<br><b>오늘은 큰 불을 끄고 작은 등 하나만 켜 두셔도 충분합니다.</b> <span class="fox">🦊</span></p>
+<p class="foot">관제탑 브리핑 · 나눔용 판</p>
+
+</div>
+</body>
+</html>
