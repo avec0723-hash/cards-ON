@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>관제탑 브리핑 — 2026-12-31 (목)</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --navy:#16406B;        /* 새벽 청람 — 주색 */
+    --navy-soft:#2A5E93;
+    --navy-deep:#0E2E4E;
+    --coral:#E8734A;       /* 산호 — 포인트 */
+    --coral-soft:#F4B8A0;
+    --wash:#EEF3F8;        /* 바탕 */
+    --paper:#FFFFFF;       /* 종이 */
+    --ink:#1B2530;         /* 본문 글자 */
+    --muted:#5B6672;       /* 흐린 글자 */
+    --line:#DCE4EC;
+    --tint:#F4F8FC;        /* 옅은 청람 면 */
+    --sans:"Pretendard Variable",Pretendard,-apple-system,"Segoe UI",
+           "Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 620px at 50% -8%, #FFFFFF 0%, var(--wash) 58%) fixed,
+      var(--wash);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:17px;
+    line-height:1.95;
+    letter-spacing:-.005em;
+    word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+    padding:56px 20px 96px;
+  }
+  .sheet{
+    max-width:820px;margin:0 auto;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    box-shadow:0 28px 70px -34px rgba(22,64,107,.40), 0 2px 0 var(--coral-soft);
+    overflow:hidden;
+  }
+
+  /* ── Header band ── */
+  .band{
+    background:linear-gradient(155deg,var(--navy) 0%, var(--navy-deep) 100%);
+    color:#F2F7FC;
+    padding:52px 56px 44px;
+    position:relative;
+  }
+  .band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--coral),var(--coral-soft),var(--coral),transparent);}
+  .kicker{font-size:11.5px;font-weight:600;letter-spacing:.40em;text-transform:uppercase;
+    color:var(--coral-soft);margin:0 0 14px;}
+  .band h1{margin:0;font-size:36px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;line-height:1.3;}
+  .band .date{margin:8px 0 24px;font-size:15px;font-weight:500;color:#AFCBE4;letter-spacing:0;}
+  .opening{margin:0;font-size:17px;font-weight:400;color:#E3EEF8;line-height:2.0;
+    border-left:3px solid var(--coral);padding-left:20px;}
+  .opening b{color:#FFFFFF;font-weight:700;}
+
+  /* ── Body ── */
+  .body{padding:20px 56px 52px;}
+  section{padding:40px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .h{display:flex;align-items:baseline;gap:13px;margin:0 0 26px;flex-wrap:wrap;}
+  .h .em{font-size:23px;line-height:1;}
+  .h h2{margin:0;font-size:22px;font-weight:800;color:var(--navy);letter-spacing:-.02em;}
+  .h .sub{font-size:13.5px;font-weight:500;color:var(--muted);}
+
+  /* News */
+  .news{margin:0 0 28px;}
+  .news:last-child{margin-bottom:0;}
+  .news .title{display:block;font-weight:700;color:var(--ink);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;margin:0 0 4px;}
+  .src{display:inline-block;font-size:12.5px;font-weight:600;
+    color:var(--navy-soft);text-decoration:none;
+    background:var(--tint);border:1px solid var(--line);border-radius:999px;
+    padding:2px 11px;margin:4px 6px 0 0;white-space:nowrap;letter-spacing:0;}
+  .src:hover{color:#FFFFFF;background:var(--coral);border-color:var(--coral);}
+  .news p{margin:10px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .news b{font-weight:700;color:var(--navy);}
+
+  /* Reading picks */
+  .pick{margin:0 0 20px;padding:22px 26px;background:var(--tint);
+    border:1px solid var(--line);border-radius:14px;
+    border-left:4px solid var(--navy-soft);}
+  .pick .field{display:block;font-size:12px;font-weight:700;letter-spacing:.10em;
+    color:var(--coral);margin:0 0 7px;}
+  .pick .title{display:block;font-weight:700;color:var(--navy);font-size:17.5px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .pick p{margin:11px 0 0;color:var(--ink);font-size:16.5px;line-height:1.95;}
+  .pick b{font-weight:700;color:var(--navy-deep);}
+  .pick .src{background:var(--paper);}
+
+  /* Lighthouse quote */
+  blockquote.quote{margin:28px 0 20px;padding:24px 28px;
+    background:linear-gradient(0deg,#E7F0F8,var(--tint));
+    border-left:4px solid var(--coral);border-radius:0 14px 14px 0;
+    font-size:19.5px;color:var(--navy);font-weight:700;line-height:1.8;
+    letter-spacing:-.015em;}
+  blockquote.quote .by{display:block;margin-top:10px;font-size:13.5px;
+    font-weight:500;color:var(--muted);letter-spacing:0;}
+  .seed{font-size:16.5px;margin:0 0 20px;line-height:1.95;}
+  .seed b{color:var(--navy);font-weight:700;}
+  .pause{background:var(--navy);color:#EAF3FA;border-radius:14px;padding:24px 28px;
+    font-size:16.5px;line-height:2.0;}
+  .pause b{color:#FFD9C8;font-weight:700;}
+
+  /* Quote letter (우편기) */
+  .letter{border:1px solid var(--coral-soft);background:#FFFBF9;border-radius:16px;
+    padding:34px 38px;}
+  .letter .pt{font-weight:700;color:var(--navy);font-size:16px;margin:0 0 20px;
+    text-align:center;letter-spacing:.02em;}
+  .verse{margin:0;text-align:center;font-size:21px;line-height:1.95;color:var(--navy-deep);
+    font-weight:600;letter-spacing:-.02em;white-space:pre-line;}
+  .cite{text-align:center;margin:20px 0 0;font-size:13px;color:var(--muted);line-height:1.8;}
+  .cite .orig{display:block;margin-top:6px;font-size:12px;font-style:italic;color:#7C8794;}
+  .memo{margin:26px 0 0;padding-top:22px;border-top:1px solid var(--line);
+    font-size:16px;color:#3A4552;line-height:1.95;}
+  .memo b{color:var(--navy);font-weight:700;}
+
+  /* Claude lesson */
+  .lesson{background:var(--tint);border:1px solid var(--line);
+    border-radius:14px;padding:26px 30px;}
+  .lesson .lt{margin:0 0 14px;font-weight:800;color:var(--navy);font-size:18px;
+    line-height:1.6;letter-spacing:-.015em;}
+  .lesson p{margin:0 0 12px;font-size:16.5px;color:var(--ink);line-height:1.95;}
+  .lesson b{font-weight:700;color:var(--navy-deep);}
+  .lesson ol{margin:0 0 12px;padding-left:22px;font-size:16.5px;line-height:1.95;}
+  .lesson li{margin:0 0 10px;}
+  .lesson .do{margin:18px 0 0;padding:18px 22px;background:var(--paper);
+    border-left:3px solid var(--coral);border-radius:0 12px 12px 0;
+    font-size:16px;color:var(--navy-soft);}
+  .lesson .do pre{margin:0 0 10px;white-space:pre-wrap;font-size:15px;line-height:1.8;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);
+    background:#E3EBF3;padding:14px 16px;border-radius:8px;}
+  code{background:#E3EBF3;padding:2px 8px;border-radius:6px;font-size:14.5px;
+    font-family:"SFMono-Regular",Consolas,"Malgun Gothic",monospace;color:var(--navy-deep);}
+
+  /* Fog */
+  .fog{font-size:15.5px;color:var(--muted);line-height:1.9;}
+  .fog li{margin:0 0 12px;}
+  .fog ul{margin:0;padding-left:22px;}
+  .fog b{color:#3A4552;font-weight:600;}
+
+  /* Closing */
+  .closing{text-align:center;padding:44px 56px 12px;color:var(--navy);
+    font-size:18px;line-height:1.95;letter-spacing:-.015em;}
+  .closing b{font-weight:700;}
+  .closing .fox{font-size:23px;}
+  .foot{text-align:center;font-size:12px;font-weight:600;color:var(--muted);
+    letter-spacing:.18em;padding:10px 0 14px;}
+
+  @media (max-width:640px){
+    body{padding:24px 12px 60px;font-size:16px;}
+    .band{padding:36px 24px 30px;}
+    .band h1{font-size:29px;}
+    .body{padding:12px 24px 36px;}
+    .letter{padding:26px 22px;}
+    .verse{font-size:18.5px;}
+    .closing{padding:34px 24px 10px;}
+  }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+<header class="band">
+<p class="kicker">Control Tower Briefing</p>
+<h1>관제탑 브리핑</h1>
+<p class="date">2026년 12월 31일 · 목요일</p>
+<p class="opening">2026년의 마지막 아침입니다. 제주는 종일 흐리고 비가 이어져, 올해 마지막 해넘이는 구름 뒤에서 지나갈 것 같습니다.<br>오늘 하늘의 결은 <b>저무는 밤에 깨어 있기</b>입니다. 끝나는 것을 앞에 두고 사람들이 무엇을 보고, 무엇을 적었는지 살펴봅니다.</p>
+</header>
+
+<div class="body">
+
+<section>
+<div class="h"><span class="em">🛰</span><h2>오늘의 항로 통보</h2><span class="sub">행정·사회·문화, 그리고 AI</span></div>
+<div class="news"><span class="title">⚖️ 재난행정 — 제주 월정·행원 해안에 벙커C유, 1천300여 명이 걷어 내는 중</span>
+<a class="src" href="https://www.yna.co.kr/view/AKR20261230079651056" target="_blank" rel="noopener">연합뉴스 · 고성식 기자 · 2026-12-30 ↗</a>
+<p>지난 25일 진도 앞바다에서 유조선과 화학제품운반선이 충돌해 새어 나온 기름이 29일부터 구좌읍 해안으로 밀려왔습니다. 28~29일 이틀 동안 폐유 등 폐기물 167t을 거두었습니다. 유출량은 약 422t으로 추정되며 정확한 양은 조사 중입니다. 30일에는 공무원과 해경, 해병대, 주민 등 1천300여 명이 해안에 나왔습니다.</p>
+<p>제주도는 어촌계와 함께 피해 조사와 증빙자료 확보도 준비합니다. <b>치우는 일과 남겨 두는 일을 같이 해야 하는 현장입니다.</b> 닦아 내기 전에 찍어 둔 사진 한 장이 나중에 보상의 근거가 될 수 있습니다.</p></div>
+
+<div class="news"><span class="title">⚖️ 교통행정 — 모두의카드, 1월 1일부터 새벽 4시 첫차도 추가 환급</span>
+<a class="src" href="https://www.yna.co.kr/view/AKR20261230134900003" target="_blank" rel="noopener">연합뉴스 · 임성호 기자 · 2026-12-31 ↗</a>
+<p>붐비는 시간을 피해 타면 환급률을 30%포인트 더해 주는 아침 시간대가 오전 5시 30분~6시 30분에서 오전 4시~7시로 넓어집니다. 만 13~18세 청소년의 기본 환급률은 20%에서 30%로 오릅니다. 7월부터는 출발지와 도착지가 모두 비수도권인 시외·고속버스도 환급 대상에 들어갑니다.</p>
+<p>지금까지는 5시 30분보다 먼저 버스를 타는 사람이 추가 혜택 밖에 있었습니다. <b>가장 일찍 나서는 사람이 제도의 시간표에 뒤늦게 들어온 셈입니다.</b> 중고생 자녀가 있는 집이라면 청소년 환급률도 확인해 보십시오.</p></div>
+
+<div class="news"><span class="title">🌍 날씨 — 제주는 오늘 밤부터 강풍, 새해 첫날 아침은 8~10도 뚝</span>
+<a class="src" href="https://www.yna.co.kr/view/AKR20261230131651056" target="_blank" rel="noopener">연합뉴스 · 전지혜 기자 · 2026-12-30 ↗</a>
+<a class="src" href="https://www.yna.co.kr/view/AKR20261231006100034" target="_blank" rel="noopener">연합뉴스 · 전재훈 기자 · 2026-12-31 ↗</a>
+<p>오전 5시 제주는 10.9도로 포근하지만, 밤부터 찬 공기와 순간풍속 초속 20m의 바람이 들어옵니다. 1일 아침 기온은 1~3도로 예보됐고, 눈은 산지 5~15㎝, 중산간 3~8㎝, 해안 1~5㎝입니다. 한라산 해맞이 야간산행은 전면 통제됐고 성산일출축제는 줄여서 엽니다. 오늘 수도권에는 1~5㎝, 경기 북동부에는 최대 7㎝의 눈이 예상됩니다.</p>
+<p><b>제주에서는 해 지기 전에 볼일을 마치고, 바깥에 둔 물건을 안으로 들여놓는 편이 좋겠습니다.</b> 해돋이는 보기 어렵다는 예보이니 내일 아침은 늦잠을 주무셔도 놓칠 것이 적습니다.</p></div>
+
+<div class="news"><span class="title">🌍 돌봄 — 제주대병원 ‘아라별’, 보호자 없이 나흘을 맡긴 첫 아이가 퇴원</span>
+<a class="src" href="https://www.jejusori.net/news/articleView.html?idxno=509783" target="_blank" rel="noopener">제주의소리 · 2026-12-30 ↗</a>
+<p>계속 의료적 돌봄이 필요한 중증 소아청소년이 보호자 없이 단기 입원하는 시범사업입니다. 첫 아이가 4일의 입원을 마치고 집으로 돌아갔습니다. 지금은 임시병동에서 평일 4박 5일 안에, 사전 예약을 받아 운영합니다. 보건복지부와 건강보험심사평가원이 가족의 돌봄 부담을 덜기 위해 추진합니다.</p>
+<p>아이를 위한 입원이면서 돌보는 사람을 위한 입원이기도 합니다. <b>쉬어도 되는 날짜가 달력에 적혀 있다는 것만으로도 숨 쉴 자리가 생깁니다.</b> 대상과 비용은 기사에 없으니 병원에 직접 물어야 합니다.</p></div>
+
+<div class="news"><span class="title">🌍 사람 — 삼천포초등학교, 108회 마지막 졸업식</span>
+<a class="src" href="https://www.ohmynews.com/NWS_Web/View/at_pg.aspx?CNTN_CD=A0003298695" target="_blank" rel="noopener">오마이뉴스(뉴스사천) · 강무성 기자 · 2026-12-30 ↗</a>
+<p>1905년 사립 광명의숙에서 출발한 학교가 30일 졸업생 22명을 보내고 문을 닫습니다. 누적 졸업생은 2만 1천959명입니다. 남은 학생들은 내년 3월 통합 학교로 옮깁니다. 아이들은 교실과 운동장을 직접 사진과 영상으로 찍어 전시하고 엽서로 만들었습니다.</p>
+<p>졸업생 대표는 아쉽고 서운하다고 먼저 말한 뒤에, 함께한 기억까지 사라지는 것은 아니라고 했습니다. <b>괜찮다는 말보다 서운하다는 말이 앞에 온 인사여서 오래 남습니다.</b></p></div>
+
+<div class="news"><span class="title">✍️ 책·언어 — 로버트 파우저, “한국어의 지적 활력은 어디에”</span>
+<a class="src" href="https://www.hani.co.kr/arti/opinion/column/1294405.html" target="_blank" rel="noopener">한겨레 · 로버트 파우저, 사회의 언어 · 2026-12-30 ↗</a>
+<p>언어학자인 글쓴이는 ‘올해의 책’ 후보에 번역서가 많은 것을 보고, 한국어가 지식을 만들어 내는 언어로 살아 있는지 묻습니다. 그가 든 수치로는 신간이 한 해 약 6만 5천 종으로 일본과 비슷하지만, 발행 부수는 최근 7년 사이 28% 줄었습니다. 신간 가운데 번역서는 약 15%입니다.</p>
+<p>그가 걱정한 것은 번역서의 수보다 익숙한 주제를 되풀이하는 책들입니다. 책이 안 팔리는 까닭을 독자에게만 돌리지 말자고도 합니다. <b>새해에 책을 쓰려는 사람에게는, 내 글에서 처음 나오는 이야기가 무엇인지 묻는 글로 읽힙니다.</b></p></div>
+
+<div class="news"><span class="title">🤖 AI·행정 — 모든 공무원에게 한 해 2시간 이상 AI 교육 의무화 추진</span>
+<a class="src" href="https://news.nate.com/view/20261230n28513" target="_blank" rel="noopener">서울경제(네이트 뉴스) · 김기혁 기자 · 2026-12-30 ↗</a>
+<p>30일 과학기술관계장관회의에 행정안전부의 ‘제3차 전자정부 기본계획’이 올랐습니다. 전 공무원의 AI 교육을 연간 2시간 이상 의무로 하고, AI 시스템을 관리·감독할 책임과 국민의 권익 보호를 담아 전자정부법을 고치는 내용입니다. AI 기반 민원서비스 1천500종 연계와 AI챔피언 2만 명 양성도 목표에 들어 있습니다. 같은 날 정부는 내년에 4조 6천450억 원을 출자해 민관 합작 AI 기업을 세우겠다고 했습니다.</p>
+<p>교육의 내용과 시작 시점은 기사에 나오지 않습니다. <b>두 시간이라면 기능을 두루 훑기보다, 넣으면 안 되는 자료와 답을 확인하는 법부터 다루는 편이 낫습니다.</b> 이 제안은 기사가 아니라 브리핑의 의견입니다.</p></div>
+
+</section>
+
+<section>
+<div class="h"><span class="em">🗼</span><h2>등대 — 오늘의 글감</h2><span class="sub">결: 저무는 밤에 깨어 있기</span></div>
+<div class="pick"><span class="field">📜 고전·인문</span>
+<span class="title">소식(소동파) 「수세(守歲)」, 뱀의 꼬리를 붙잡으려는 밤</span>
+<a class="src" href="https://zh.wikisource.org/wiki/%E8%98%87%E8%A9%A9%E8%A3%9C%E8%A8%BB_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703" target="_blank" rel="noopener">蘇軾 「守歲」 · 『蘇詩補註』 권3 · 중문 위키문헌 원문 ↗</a>
+<p>섣달그믐에 잠들지 않고 새해를 맞는 풍습을 수세라고 합니다. 고향을 떠나 벼슬하던 소식은 저무는 해를 골짜기로 들어가는 뱀에 빗댑니다. 비늘의 절반이 이미 사라졌는데 꼬리를 묶으려 한들 어쩌겠느냐고 합니다. 그런데도 아이들은 억지로 잠을 참으며 떠들고, 시인은 새벽닭에게 아직 울지 말라고 합니다.</p>
+<p>등잔의 심지가 떨어질 즈음 일어나 보니 북두칠성이 기울어 있습니다. <b>가는 해를 붙잡지 못한다는 것을 알면서도, 가는 모습을 끝까지 보기는 합니다.</b> 붙잡는 일과 지켜보는 일은 다르다는 것을 이 시에서 배웁니다.</p></div>
+
+<div class="pick"><span class="field">🖋 글쓰기·창작</span>
+<span class="title">찰스 램 「새해 전야」, 슬픈 일도 고치지 않겠다는 사람</span>
+<a class="src" href="https://www.gutenberg.org/ebooks/10343" target="_blank" rel="noopener">Charles Lamb, 「New Year’s Eve」 · London Magazine(1821년 1월) · Project Gutenberg ↗</a>
+<p>램은 묵은해를 보내는 종소리를 들으면 지난 열두 달에 흩어진 장면들이 한데 모인다고 적습니다. 한 일과 겪은 일, 해낸 일과 소홀히 한 일이 함께 옵니다. 곁의 친구들은 새해가 온다고 들뜬 척하지만, 그는 새 책도 새 얼굴도 새해도 낯을 가린다고 털어놓습니다.</p>
+<p>그러면서도 지나간 불운을 되돌리고 싶지는 않다고 합니다. 잘 짜인 소설의 사건을 고치지 않는 것과 같다는 것입니다. <b>한 해를 돌아보는 글이 꼭 다짐으로 끝날 필요는 없습니다.</b> 새해가 반갑지 않다는 고백으로도 글 한 편이 됩니다.</p></div>
+
+<div class="pick"><span class="field">🧭 심리·자아</span>
+<span class="title">어스너허시필드 외, 마지막이라고 알면 기쁨과 슬픔이 함께 온다</span>
+<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2807633/" target="_blank" rel="noopener">Hal Ersner-Hershfield 외, 「Poignancy: Mixed Emotional Experience in the Face of Meaningful Endings」 · J Pers Soc Psychol(2008) · PMC ↗</a>
+<p>연구자들은 스탠퍼드대 졸업식 날, 졸업생 110명에게 지금 느끼는 감정을 물었습니다. 절반가량에게는 오늘이 학생으로 지내는 마지막 날이라는 점을 먼저 일러 주었습니다. 이 말을 들은 쪽에서 기쁨과 슬픔 같은 엇갈린 감정이 더 많이 섞여 나타났습니다.</p>
+<p>좋았는데 왜 서운한지, 힘들었는데 왜 아쉬운지 따질 일이 아니라는 뜻으로 읽힙니다. <b>오늘 마음이 한 가지가 아니라면, 끝을 제대로 보고 있기 때문일 수 있습니다.</b> 다만 졸업이라는 축하받는 끝에서 얻은 결과라, 모든 이별에 그대로 옮길 수는 없습니다.</p></div>
+
+<div class="pick"><span class="field">🇰🇷 한국어 인문·에세이</span>
+<span class="title">신새벽 「따뜻한 식사 같은 새해를」, 답장하지 못한 메일 두세 통</span>
+<a class="src" href="https://www.khan.co.kr/article/202612301958005/" target="_blank" rel="noopener">경향신문 · 겨를 · 신새벽(민음사 편집자) · 2026-12-30 ↗</a>
+<p>글쓴이는 12월 마지막 주에는 독촉 메일을 쓰지 않기로 합니다. 어떻게 답할지 끝내 찾지 못한 메일 두세 통은 내년으로 넘깁니다. 불안하면 책을 꽂고 선반을 닦습니다. 그러다 독자가 보내 준 게오르크 트라클의 시 ‘겨울밤’ 앞에 잠시 머뭅니다. 눈 내리는 저녁, 어두운 길을 걸어온 이가 상이 차려진 집에 들어서는 시입니다.</p>
+<p>글은 뜻을 알 수 없는 한 구절을 풀지 않고 그대로 둡니다. <b>다 답하지 못한 메일과 다 알지 못한 시를 안고도 새해 인사를 건넵니다.</b> 남은 일을 세는 대신, 누군가를 위해 차려 둔 자리를 떠올리게 합니다.</p></div>
+
+</section>
+
+<section>
+<div class="h"><span class="em">✈️</span><h2>우편기 — 오늘 배달된 한 문장</h2></div>
+<div class="letter">
+<p class="pt">— 오늘 배달 —</p>
+<p class="verse">오 사람이여! 귀 기울여라! 깊은 한밤은 무엇을 말하는가? “나는 잠들어 있었다, 잠들어 있었다. 깊은 꿈에서 깨어났다. 세계는 깊다. 낮이 생각한 것보다 더 깊다.”</p>
+<p class="cite">프리드리히 니체, 『차라투스트라는 이렇게 말했다』 제3부 「또 다른 춤의 노래(Das andere Tanzlied)」 3절(1884)
+<span class="orig">„Oh Mensch! Gieb Acht! Was spricht die tiefe Mitternacht? ‚Ich schlief, ich schlief—, Auf tiefen Traum bin ich erwacht:— Die Welt ist tief, Und tiefer als der Tag gedacht.‘“</span></p>
+<p class="cite"><a class="src" href="https://www.gutenberg.org/ebooks/7205" target="_blank" rel="noopener">Project Gutenberg 독일어 원문 ↗</a></p>
+<p class="memo"><b>배달 메모</b> — 자정을 알리는 종이 한 번 울릴 때마다 한 줄씩 나오는 노래의 앞부분입니다. 하나에 “오 사람이여”, 둘에 “깊은 한밤은 무엇을 말하는가”로 이어지고, 뒤로 가면 아픔도 깊지만 기쁨은 그보다 더 깊다는 말이 나옵니다.<br><br>종은 열두 번 울리는데 노래는 열한 줄입니다. 열두 번째 종 뒤에는 아무 말도 적혀 있지 않습니다. <b>오늘 밤 자정에도 마지막 종 뒤의 한 칸은 비워 두셔도 좋겠습니다.</b> 이 권유는 니체의 말이 아니라 배달하는 쪽의 덧붙임입니다.</p>
+</div>
+</section>
+
+<section>
+<div class="h"><span class="em">🌫</span><h2>오늘 닿지 못한 곳</h2></div>
+<div class="fog"><ul>
+<li><b>뉴스</b> — 날씨는 연합뉴스 30일 오후 5시대와 31일 오전 5시대 보도 기준입니다. 기름 수거량은 30일 집계라 그 뒤에 달라졌을 수 있습니다. 모두의카드와 전자정부 계획, ‘아라별’은 발표 자료가 아니라 기사로 읽었습니다. 대법원장 탄핵심판과 대학가 결의, 미국의 쿠바 공습 소식은 싣지 않았습니다.</li>
+<li><b>원문</b> — 니체의 독일어는 Project Gutenberg와 zeno.org 두 곳에서 대조했고, 두 판은 철자만 조금 다릅니다. 소식의 시는 중문 위키문헌의 한 판본에서 읽었습니다. 니체·소식·램의 우리말은 직접 옮기거나 풀어 쓴 것입니다.</li>
+<li><b>글감</b> — 감정 연구는 졸업식 실험 대목을 중심으로 읽었고 다른 한 실험은 싣지 않았습니다. 트라클의 시는 신새벽의 글을 거쳐 만났습니다. 🌿 의미·철학과 🕯 현존·삶 칸은 비웠습니다.</li>
+</ul></div>
+</section>
+
+</div>
+
+<p class="closing">해넘이가 보이지 않아도 해는 제시간에 넘어갑니다.<br><b>깨어 있던 밤이 많았던 분이라면, 오늘 밤은 푹 주무시기를 바랍니다.</b> <span class="fox">🦊</span></p>
+<p class="foot">관제탑 브리핑 · 나눔용 판</p>
+
+</div>
+</body>
+</html>
